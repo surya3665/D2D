@@ -19,6 +19,7 @@ type AdminTab = "overview" | "topics" | "services" | "items";
 
 const serviceIconComponents = { sparkles: Sparkles, package: Package, shirt: Shirt, roll: FabricRoll, basket: WashingMachine, spray: SprayCan };
 const itemDisplayName = (item: PriceItem) => item.tamilName?.trim() ? `${item.name} (${item.tamilName.trim()})` : item.name;
+const whatsappUrl = (phone: string) => `https://wa.me/${phone.replace(/\D/g, "")}`;
 
 const money = (value: string) => {
   if (!value || value === "—") return "—";
@@ -116,7 +117,7 @@ function BrandHeader({ catalog, compact = false }: { catalog: Catalog; compact?:
       <nav className="service-icons" aria-label="Laundry services">
         {services.map(({ label, icon: Icon }) => <div className="service-icon" key={label} title={label} aria-label={label}><Icon aria-hidden="true" strokeWidth={2.3} /><span>{label}</span></div>)}
       </nav>
-      <a className="phone-chip" href={`tel:${catalog.business.phone}`} aria-label={`Call us at ${catalog.business.phone}`}>
+      <a className="phone-chip" href={whatsappUrl(catalog.business.phone)} target="_blank" rel="noreferrer" aria-label={`Message us on WhatsApp at ${catalog.business.phone}`}>
         <span className="phone-icon"><Phone aria-hidden="true" fill="currentColor" /></span>
         <span className="phone-copy"><span>Call us</span><strong>{catalog.business.phone}</strong></span>
       </a>
@@ -196,7 +197,7 @@ function CustomerPage({ catalog, onAdmin }: { catalog: Catalog; onAdmin: () => v
         {visibleServiceLists.length === 0 && <div className="empty-state">No matching items. Try another search.</div>}
 
         <footer className="customer-footer">
-          <div className="footer-top"><div><strong>{catalog.business.doorDelivery}</strong><p>Call us for bookings and enquiries.</p></div><a href={`tel:${catalog.business.phone}`} className="footer-call">☎ {catalog.business.phone}</a></div>
+          <div className="footer-top"><div><strong>{catalog.business.doorDelivery}</strong><p>Message us on WhatsApp for bookings and enquiries.</p></div><a href={whatsappUrl(catalog.business.phone)} target="_blank" rel="noreferrer" className="footer-call" aria-label={`Message us on WhatsApp at ${catalog.business.phone}`}>☎ {catalog.business.phone}</a></div>
           <div className="address-block"><span>📍</span><div><p>{catalog.business.address}</p><p className="tamil-address">{catalog.business.tamilAddress}</p></div></div>
           <div className="footer-bottom"><span>Thank you for choosing DAY TO DAY</span><button onClick={onAdmin}>Admin</button></div>
         </footer>
