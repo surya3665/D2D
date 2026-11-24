@@ -123,3 +123,17 @@ a{color:inherit;text-decoration:none}
 .service-price-table tbody tr:last-child td{border-bottom:0}
 .service-price-table td.service-price-value{color:#087dbb;font-weight:800;white-space:nowrap}
 @media(max-width:767px){.service-price-card{margin:14px 0;padding:14px;border-radius:15px}.service-price-heading{gap:10px;margin-bottom:12px}.service-price-icon{width:42px;height:42px;flex-basis:42px;border-radius:12px}.service-price-copy h2{font-size:17px}.service-price-copy p{font-size:11px}.service-item-count{padding:6px 8px;font-size:10px}.service-price-table th,.service-price-table td{padding:11px 10px;font-size:13px}.service-price-table th:first-child,.service-price-table td:first-child{width:68%}.service-price-table th:last-child,.service-price-table td:last-child{width:32%}}
+
+/* Separate call and WhatsApp actions */
+.brand-header{grid-template-columns:230px minmax(225px,1fr) 1px minmax(340px,1.18fr) auto}
+.phone-actions{display:flex;align-items:center;gap:8px;min-width:0}
+.phone-actions .phone-chip{min-width:0}
+.whatsapp-chip{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border:1px solid #20bdf2;border-radius:14px;background:#e7f8ff;color:#073b70;font-size:12px;font-weight:800;white-space:nowrap}
+.whatsapp-chip svg{width:18px;height:18px;color:#168d52}
+.footer-contact-actions{display:flex;align-items:center;gap:9px}
+.footer-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#1fbd5a;padding:12px 16px;border-radius:12px;color:#fff;font-weight:900;white-space:nowrap}
+.footer-whatsapp svg{width:17px;height:17px}
+@media(max-width:1120px) and (min-width:768px){.brand-header{grid-template-columns:176px minmax(185px,1fr) 1px minmax(270px,1.15fr) auto}.phone-actions{flex-direction:column;align-items:stretch}.phone-actions .phone-chip,.whatsapp-chip{min-height:40px;padding:8px 10px}.phone-chip strong{font-size:16px}}
+@media(max-width:767px){.brand-header{grid-template-columns:minmax(0,1fr)}.phone-actions{grid-column:1;grid-row:4;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.phone-actions .phone-chip{grid-column:auto;grid-row:auto;width:100%;min-width:0;max-width:none;min-height:62px;justify-self:stretch;padding:8px 12px}.whatsapp-chip{min-height:62px;padding:8px 12px;border-radius:32px}.phone-copy>span{font-size:9px}.phone-chip strong{font-size:clamp(16px,4.8vw,20px)}}
+@media(max-width:720px){.footer-contact-actions{width:100%;flex-direction:column;align-items:stretch}.footer-contact-actions .footer-call,.footer-contact-actions .footer-whatsapp{width:100%;text-align:center}}
+@media(max-width:420px){.phone-actions{grid-template-columns:1fr}.phone-actions .phone-chip,.whatsapp-chip{width:100%}}

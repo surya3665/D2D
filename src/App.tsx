@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { Shirt, WashingMachine, SprayCan, Phone, Sparkles, Package, Shirt as FabricRoll } from "lucide-react";
+import { Shirt, WashingMachine, SprayCan, Phone, MessageCircle, Sparkles, Package, Shirt as FabricRoll } from "lucide-react";
 import type { Catalog, LaundryService, PriceItem, PriceTopic } from "./types";
 import {
   downloadCatalog,
@@ -117,10 +117,15 @@ function BrandHeader({ catalog, compact = false }: { catalog: Catalog; compact?:
       <nav className="service-icons" aria-label="Laundry services">
         {services.map(({ label, icon: Icon }) => <div className="service-icon" key={label} title={label} aria-label={label}><Icon aria-hidden="true" strokeWidth={2.3} /><span>{label}</span></div>)}
       </nav>
-      <a className="phone-chip" href={whatsappUrl(catalog.business.phone)} target="_blank" rel="noreferrer" aria-label={`Message us on WhatsApp at ${catalog.business.phone}`}>
-        <span className="phone-icon"><Phone aria-hidden="true" fill="currentColor" /></span>
-        <span className="phone-copy"><span>Call us</span><strong>{catalog.business.phone}</strong></span>
-      </a>
+      <div className="phone-actions">
+        <a className="phone-chip" href={`tel:${catalog.business.phone}`} aria-label={`Call us at ${catalog.business.phone}`}>
+          <span className="phone-icon"><Phone aria-hidden="true" fill="currentColor" /></span>
+          <span className="phone-copy"><span>Call us</span><strong>{catalog.business.phone}</strong></span>
+        </a>
+        <a className="whatsapp-chip" href={whatsappUrl(catalog.business.phone)} target="_blank" rel="noreferrer" aria-label={`Message us on WhatsApp at ${catalog.business.phone}`}>
+          <MessageCircle aria-hidden="true" /><span>WhatsApp</span>
+        </a>
+      </div>
     </header>
   );
 }
@@ -197,7 +202,7 @@ function CustomerPage({ catalog, onAdmin }: { catalog: Catalog; onAdmin: () => v
         {visibleServiceLists.length === 0 && <div className="empty-state">No matching items. Try another search.</div>}
 
         <footer className="customer-footer">
-          <div className="footer-top"><div><strong>{catalog.business.doorDelivery}</strong><p>Message us on WhatsApp for bookings and enquiries.</p></div><a href={whatsappUrl(catalog.business.phone)} target="_blank" rel="noreferrer" className="footer-call" aria-label={`Message us on WhatsApp at ${catalog.business.phone}`}>☎ {catalog.business.phone}</a></div>
+          <div className="footer-top"><div><strong>{catalog.business.doorDelivery}</strong><p>Call or WhatsApp us for bookings and enquiries.</p></div><div className="footer-contact-actions"><a href={`tel:${catalog.business.phone}`} className="footer-call" aria-label={`Call ${catalog.business.phone}`}>☎ {catalog.business.phone}</a><a href={whatsappUrl(catalog.business.phone)} target="_blank" rel="noreferrer" className="footer-whatsapp" aria-label={`Message us on WhatsApp at ${catalog.business.phone}`}><MessageCircle aria-hidden="true" /> WhatsApp</a></div></div>
           <div className="address-block"><span>📍</span><div><p>{catalog.business.address}</p><p className="tamil-address">{catalog.business.tamilAddress}</p></div></div>
           <div className="footer-bottom"><span>Thank you for choosing DAY TO DAY</span><button onClick={onAdmin}>Admin</button></div>
         </footer>
