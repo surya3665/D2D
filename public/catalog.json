@@ -7,243 +7,669 @@
     "tamilAddress": "3/244-A1, தேவாங்கர் நகர், நெசவாளர் காலனி, இடையர்பாளையம், கோயம்புத்தூர் – 641025",
     "doorDelivery": "Door Delivery Available"
   },
-  "topics": [
+  "services": [
     {
-      "id": "clothing",
-      "title": "Clothing Price List",
-      "icon": "👕",
-      "columns": [
-        {
-          "key": "wash",
-          "label": "Wash"
-        },
-        {
-          "key": "dryCleaning",
-          "label": "D.C. / Dry Cleaning"
-        },
-        {
-          "key": "starch",
-          "label": "Starch"
-        },
-        {
-          "key": "washAndStarch",
-          "label": "Wash & Starch"
-        }
-      ],
-      "items": [
-        {
-          "id": "shirt",
-          "name": "Shirt",
-          "prices": {
-            "wash": "40+",
-            "dryCleaning": "90+",
-            "starch": "50",
-            "washAndStarch": "60+"
-          }
-        },
-        {
-          "id": "pant",
-          "name": "Pant",
-          "prices": {
-            "wash": "40+",
-            "dryCleaning": "90+",
-            "starch": "—",
-            "washAndStarch": "—"
-          }
-        },
-        {
-          "id": "top",
-          "name": "Top",
-          "prices": {
-            "wash": "40+",
-            "dryCleaning": "90+",
-            "starch": "50",
-            "washAndStarch": "60+"
-          }
-        },
-        {
-          "id": "bottom",
-          "name": "Bottom",
-          "prices": {
-            "wash": "40+",
-            "dryCleaning": "90+",
-            "starch": "—",
-            "washAndStarch": "—"
-          }
-        },
-        {
-          "id": "shawl",
-          "name": "Shawl",
-          "prices": {
-            "wash": "40+",
-            "dryCleaning": "70+",
-            "starch": "—",
-            "washAndStarch": "—"
-          }
-        },
-        {
-          "id": "coat",
-          "name": "Coat",
-          "prices": {
-            "wash": "—",
-            "dryCleaning": "200+",
-            "starch": "—",
-            "washAndStarch": "—"
-          }
-        },
-        {
-          "id": "doctor-coat",
-          "name": "Doctor Coat",
-          "prices": {
-            "wash": "100+",
-            "dryCleaning": "200+",
-            "starch": "—",
-            "washAndStarch": "—"
-          }
-        },
-        {
-          "id": "coat-pant",
-          "name": "Coat Pant",
-          "prices": {
-            "wash": "—",
-            "dryCleaning": "100+",
-            "starch": "—",
-            "washAndStarch": "—"
-          }
-        },
-        {
-          "id": "tie",
-          "name": "Tie",
-          "prices": {
-            "wash": "—",
-            "dryCleaning": "30+",
-            "starch": "—",
-            "washAndStarch": "—"
-          }
-        },
-        {
-          "id": "saree",
-          "name": "Saree",
-          "prices": {
-            "wash": "100+",
-            "dryCleaning": "250+",
-            "starch": "80+",
-            "washAndStarch": "120+"
-          }
-        },
-        {
-          "id": "blouse",
-          "name": "Blouse",
-          "prices": {
-            "wash": "30+",
-            "dryCleaning": "50+",
-            "starch": "—",
-            "washAndStarch": "—"
-          }
-        },
-        {
-          "id": "full-frock",
-          "name": "Full Frock",
-          "prices": {
-            "wash": "150+",
-            "dryCleaning": "250+",
-            "starch": "—",
-            "washAndStarch": "—"
-          }
-        },
-        {
-          "id": "lehenga",
-          "name": "Lehenga",
-          "prices": {
-            "wash": "—",
-            "dryCleaning": "400+",
-            "starch": "—",
-            "washAndStarch": "—"
-          }
-        },
-        {
-          "id": "lehenga-stone",
-          "name": "Lehenga (Stone)",
-          "prices": {
-            "wash": "—",
-            "dryCleaning": "600+",
-            "starch": "—",
-            "washAndStarch": "—"
-          }
-        },
-        {
-          "id": "pavadai-set",
-          "name": "Pavadai Set",
-          "prices": {
-            "wash": "—",
-            "dryCleaning": "400+",
-            "starch": "—",
-            "washAndStarch": "—"
-          }
-        }
-      ]
+      "id": "steam-ironing",
+      "name": "Steam Ironing",
+      "icon": "sparkles",
+      "active": true,
+      "displayOrder": 0,
+      "updatedAt": "2026-11-30T10:38:32.230Z"
     },
     {
-      "id": "household",
-      "title": "Household Price List",
-      "icon": "🏠",
-      "columns": [
-        {
-          "key": "amountRate",
-          "label": "Amount / Rate"
-        }
-      ],
-      "items": [
-        {
-          "id": "curtains",
-          "name": "Curtains",
-          "prices": {
-            "amountRate": "₹150 per kg"
-          }
-        },
-        {
-          "id": "carpet",
-          "name": "Carpet",
-          "prices": {
-            "amountRate": "₹200 per kg"
-          }
-        },
-        {
-          "id": "quilt-single",
-          "name": "Quilt (Single)",
-          "prices": {
-            "amountRate": "₹280"
-          }
-        },
-        {
-          "id": "quilt-double",
-          "name": "Quilt (Double)",
-          "prices": {
-            "amountRate": "₹380"
-          }
-        },
-        {
-          "id": "mat",
-          "name": "Mat",
-          "prices": {
-            "amountRate": "₹150 per kg"
-          }
-        },
-        {
-          "id": "jamakkalam",
-          "name": "Jamakkalam",
-          "prices": {
-            "amountRate": "₹300"
-          }
-        },
-        {
-          "id": "back-pack",
-          "name": "Back pack",
-          "prices": {
-            "amountRate": "₹200"
-          }
-        }
-      ]
+      "id": "wash-ironing",
+      "name": "Wash & Ironing",
+      "icon": "package",
+      "active": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "dry-cleaning",
+      "name": "Dry Cleaning",
+      "icon": "shirt",
+      "active": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "household-laundry",
+      "name": "Household Laundry",
+      "icon": "basket",
+      "active": true,
+      "displayOrder": 4
+    },
+    {
+      "id": "wash-and-starch",
+      "name": "Wash & Starch",
+      "icon": "spray",
+      "active": true,
+      "displayOrder": 5
+    },
+    {
+      "id": "legacy-clothing-starch",
+      "name": "Starch",
+      "icon": "spray",
+      "active": true,
+      "displayOrder": 6,
+      "updatedAt": "2026-11-30T10:37:08.246Z"
     }
-  ]
+  ],
+  "items": [
+    {
+      "id": "shirt",
+      "name": "Shirt",
+      "tamilName": "சர்ட்",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 0,
+      "applicableServiceIds": [
+        "wash-ironing",
+        "dry-cleaning",
+        "legacy-clothing-starch",
+        "wash-and-starch",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-11-30T11:28:43.434Z"
+    },
+    {
+      "id": "pant",
+      "name": "Pant",
+      "tamilName": "பேண்ட்",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 1,
+      "applicableServiceIds": [
+        "wash-ironing",
+        "dry-cleaning",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-11-30T11:29:26.412Z"
+    },
+    {
+      "id": "top",
+      "name": "Top",
+      "tamilName": "டாப்",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 2,
+      "applicableServiceIds": [
+        "wash-ironing",
+        "dry-cleaning",
+        "legacy-clothing-starch",
+        "wash-and-starch",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-11-30T10:41:25.455Z"
+    },
+    {
+      "id": "bottom",
+      "name": "Bottom",
+      "tamilName": "பாட்டம்",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 3,
+      "applicableServiceIds": [
+        "wash-ironing",
+        "dry-cleaning",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-11-30T10:41:36.783Z"
+    },
+    {
+      "id": "shawl",
+      "name": "Shawl",
+      "tamilName": "ஷால்",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 4,
+      "applicableServiceIds": [
+        "wash-ironing",
+        "dry-cleaning",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-11-30T10:41:47.984Z"
+    },
+    {
+      "id": "coat",
+      "name": "Coat",
+      "tamilName": "கோட்",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 5,
+      "applicableServiceIds": [
+        "dry-cleaning",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-11-30T10:42:04.470Z"
+    },
+    {
+      "id": "doctor-coat",
+      "name": "Doctor Coat",
+      "tamilName": "டாக்டர் கோட்",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 6,
+      "applicableServiceIds": [
+        "wash-ironing",
+        "dry-cleaning",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-11-30T10:42:20.116Z"
+    },
+    {
+      "id": "coat-pant",
+      "name": "Coat Pant",
+      "tamilName": "கோட் பேண்ட்",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 7,
+      "applicableServiceIds": [
+        "dry-cleaning",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-11-30T10:42:33.007Z"
+    },
+    {
+      "id": "tie",
+      "name": "Tie",
+      "tamilName": "டை",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 8,
+      "applicableServiceIds": [
+        "dry-cleaning",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-11-30T10:42:45.872Z"
+    },
+    {
+      "id": "saree",
+      "name": "Saree",
+      "tamilName": "சாரி",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 9,
+      "applicableServiceIds": [
+        "wash-ironing",
+        "dry-cleaning",
+        "legacy-clothing-starch",
+        "wash-and-starch",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-11-30T10:42:58.161Z"
+    },
+    {
+      "id": "blouse",
+      "name": "Blouse",
+      "tamilName": "பிளவுஸ்",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 10,
+      "applicableServiceIds": [
+        "wash-ironing",
+        "dry-cleaning",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-11-30T10:43:18.717Z"
+    },
+    {
+      "id": "full-frock",
+      "name": "Full Frock",
+      "tamilName": "புல் பிராக்",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 11,
+      "applicableServiceIds": [
+        "wash-ironing",
+        "dry-cleaning",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-11-30T10:43:36.136Z"
+    },
+    {
+      "id": "lehenga",
+      "name": "Lehenga",
+      "tamilName": "லெஹங்கா",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 12,
+      "applicableServiceIds": [
+        "dry-cleaning",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-11-30T10:43:53.374Z"
+    },
+    {
+      "id": "lehenga-stone",
+      "name": "Lehenga (Stone)",
+      "tamilName": "லெஹங்கா (ஸ்டோன்)",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 13,
+      "applicableServiceIds": [
+        "dry-cleaning",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-11-30T10:44:13.857Z"
+    },
+    {
+      "id": "pavadai-set",
+      "name": "Pavadai Set",
+      "tamilName": "பாவாடை செட்",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 14,
+      "applicableServiceIds": [
+        "dry-cleaning",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-11-30T10:44:36.353Z"
+    },
+    {
+      "id": "curtains",
+      "name": "Curtains",
+      "tamilName": "கார்ட்டைன்ஸ்",
+      "group": "household",
+      "active": true,
+      "sortOrder": 0,
+      "applicableServiceIds": [
+        "household-laundry"
+      ],
+      "updatedAt": "2026-11-30T10:44:49.344Z"
+    },
+    {
+      "id": "carpet",
+      "name": "Carpet",
+      "tamilName": "கார்பெட்",
+      "group": "household",
+      "active": true,
+      "sortOrder": 1,
+      "applicableServiceIds": [
+        "household-laundry"
+      ],
+      "updatedAt": "2026-11-30T10:45:10.618Z"
+    },
+    {
+      "id": "quilt-single",
+      "name": "Quilt (Single)",
+      "tamilName": "குல்ட் (சிங்கிள்)",
+      "group": "household",
+      "active": true,
+      "sortOrder": 2,
+      "applicableServiceIds": [
+        "household-laundry"
+      ],
+      "updatedAt": "2026-11-30T10:45:24.643Z"
+    },
+    {
+      "id": "quilt-double",
+      "name": "Quilt (Double)",
+      "tamilName": "குல்ட் (டபுள்)",
+      "group": "household",
+      "active": true,
+      "sortOrder": 3,
+      "applicableServiceIds": [
+        "household-laundry"
+      ],
+      "updatedAt": "2026-11-30T10:45:39.901Z"
+    },
+    {
+      "id": "mat",
+      "name": "Mat",
+      "tamilName": "மேட்",
+      "group": "household",
+      "active": true,
+      "sortOrder": 4,
+      "applicableServiceIds": [
+        "household-laundry"
+      ],
+      "updatedAt": "2026-11-30T10:45:54.025Z"
+    },
+    {
+      "id": "jamakkalam",
+      "name": "Jamakkalam",
+      "tamilName": "ஜமகாலம்",
+      "group": "household",
+      "active": true,
+      "sortOrder": 5,
+      "applicableServiceIds": [
+        "household-laundry"
+      ],
+      "updatedAt": "2026-11-30T10:46:04.706Z"
+    },
+    {
+      "id": "back-pack",
+      "name": "Back pack",
+      "tamilName": "பேக் பாக்",
+      "group": "household",
+      "active": true,
+      "sortOrder": 6,
+      "applicableServiceIds": [
+        "household-laundry"
+      ],
+      "updatedAt": "2026-11-30T10:46:14.570Z"
+    }
+  ],
+  "prices": [
+    {
+      "id": "wash-ironing:shirt",
+      "serviceId": "wash-ironing",
+      "itemId": "shirt",
+      "amount": "40+",
+      "priceType": "starting"
+    },
+    {
+      "id": "dry-cleaning:shirt",
+      "serviceId": "dry-cleaning",
+      "itemId": "shirt",
+      "amount": "90+",
+      "priceType": "starting"
+    },
+    {
+      "id": "wash-and-starch:shirt",
+      "serviceId": "wash-and-starch",
+      "itemId": "shirt",
+      "amount": "60+",
+      "priceType": "starting"
+    },
+    {
+      "id": "wash-ironing:pant",
+      "serviceId": "wash-ironing",
+      "itemId": "pant",
+      "amount": "40+",
+      "priceType": "starting"
+    },
+    {
+      "id": "dry-cleaning:pant",
+      "serviceId": "dry-cleaning",
+      "itemId": "pant",
+      "amount": "90+",
+      "priceType": "starting"
+    },
+    {
+      "id": "wash-ironing:top",
+      "serviceId": "wash-ironing",
+      "itemId": "top",
+      "amount": "40+",
+      "priceType": "starting"
+    },
+    {
+      "id": "dry-cleaning:top",
+      "serviceId": "dry-cleaning",
+      "itemId": "top",
+      "amount": "90+",
+      "priceType": "starting"
+    },
+    {
+      "id": "wash-and-starch:top",
+      "serviceId": "wash-and-starch",
+      "itemId": "top",
+      "amount": "60+",
+      "priceType": "starting"
+    },
+    {
+      "id": "wash-ironing:bottom",
+      "serviceId": "wash-ironing",
+      "itemId": "bottom",
+      "amount": "40+",
+      "priceType": "starting"
+    },
+    {
+      "id": "dry-cleaning:bottom",
+      "serviceId": "dry-cleaning",
+      "itemId": "bottom",
+      "amount": "90+",
+      "priceType": "starting"
+    },
+    {
+      "id": "wash-ironing:shawl",
+      "serviceId": "wash-ironing",
+      "itemId": "shawl",
+      "amount": "40+",
+      "priceType": "starting"
+    },
+    {
+      "id": "dry-cleaning:shawl",
+      "serviceId": "dry-cleaning",
+      "itemId": "shawl",
+      "amount": "70+",
+      "priceType": "starting"
+    },
+    {
+      "id": "dry-cleaning:coat",
+      "serviceId": "dry-cleaning",
+      "itemId": "coat",
+      "amount": "200+",
+      "priceType": "starting"
+    },
+    {
+      "id": "wash-ironing:doctor-coat",
+      "serviceId": "wash-ironing",
+      "itemId": "doctor-coat",
+      "amount": "100+",
+      "priceType": "starting"
+    },
+    {
+      "id": "dry-cleaning:doctor-coat",
+      "serviceId": "dry-cleaning",
+      "itemId": "doctor-coat",
+      "amount": "200+",
+      "priceType": "starting"
+    },
+    {
+      "id": "dry-cleaning:coat-pant",
+      "serviceId": "dry-cleaning",
+      "itemId": "coat-pant",
+      "amount": "100+",
+      "priceType": "starting"
+    },
+    {
+      "id": "dry-cleaning:tie",
+      "serviceId": "dry-cleaning",
+      "itemId": "tie",
+      "amount": "30+",
+      "priceType": "starting"
+    },
+    {
+      "id": "wash-ironing:saree",
+      "serviceId": "wash-ironing",
+      "itemId": "saree",
+      "amount": "100+",
+      "priceType": "starting"
+    },
+    {
+      "id": "dry-cleaning:saree",
+      "serviceId": "dry-cleaning",
+      "itemId": "saree",
+      "amount": "250+",
+      "priceType": "starting"
+    },
+    {
+      "id": "legacy-clothing-starch:saree",
+      "serviceId": "legacy-clothing-starch",
+      "itemId": "saree",
+      "amount": "80+",
+      "priceType": "starting"
+    },
+    {
+      "id": "wash-and-starch:saree",
+      "serviceId": "wash-and-starch",
+      "itemId": "saree",
+      "amount": "120+",
+      "priceType": "starting"
+    },
+    {
+      "id": "wash-ironing:blouse",
+      "serviceId": "wash-ironing",
+      "itemId": "blouse",
+      "amount": "30+",
+      "priceType": "starting"
+    },
+    {
+      "id": "dry-cleaning:blouse",
+      "serviceId": "dry-cleaning",
+      "itemId": "blouse",
+      "amount": "50+",
+      "priceType": "starting"
+    },
+    {
+      "id": "wash-ironing:full-frock",
+      "serviceId": "wash-ironing",
+      "itemId": "full-frock",
+      "amount": "150+",
+      "priceType": "starting"
+    },
+    {
+      "id": "dry-cleaning:full-frock",
+      "serviceId": "dry-cleaning",
+      "itemId": "full-frock",
+      "amount": "250+",
+      "priceType": "starting"
+    },
+    {
+      "id": "dry-cleaning:lehenga",
+      "serviceId": "dry-cleaning",
+      "itemId": "lehenga",
+      "amount": "400+",
+      "priceType": "starting"
+    },
+    {
+      "id": "dry-cleaning:lehenga-stone",
+      "serviceId": "dry-cleaning",
+      "itemId": "lehenga-stone",
+      "amount": "600+",
+      "priceType": "starting"
+    },
+    {
+      "id": "dry-cleaning:pavadai-set",
+      "serviceId": "dry-cleaning",
+      "itemId": "pavadai-set",
+      "amount": "400+",
+      "priceType": "starting"
+    },
+    {
+      "id": "household-laundry:curtains",
+      "serviceId": "household-laundry",
+      "itemId": "curtains",
+      "amount": "₹150 per kg",
+      "priceType": "perKg",
+      "unit": "kg"
+    },
+    {
+      "id": "household-laundry:carpet",
+      "serviceId": "household-laundry",
+      "itemId": "carpet",
+      "amount": "₹200 per kg",
+      "priceType": "perKg",
+      "unit": "kg"
+    },
+    {
+      "id": "household-laundry:quilt-single",
+      "serviceId": "household-laundry",
+      "itemId": "quilt-single",
+      "amount": "₹280",
+      "priceType": "fixed"
+    },
+    {
+      "id": "household-laundry:quilt-double",
+      "serviceId": "household-laundry",
+      "itemId": "quilt-double",
+      "amount": "₹380",
+      "priceType": "fixed"
+    },
+    {
+      "id": "household-laundry:mat",
+      "serviceId": "household-laundry",
+      "itemId": "mat",
+      "amount": "₹150 per kg",
+      "priceType": "perKg",
+      "unit": "kg"
+    },
+    {
+      "id": "household-laundry:jamakkalam",
+      "serviceId": "household-laundry",
+      "itemId": "jamakkalam",
+      "amount": "₹300",
+      "priceType": "fixed"
+    },
+    {
+      "id": "household-laundry:back-pack",
+      "serviceId": "household-laundry",
+      "itemId": "back-pack",
+      "amount": "₹200",
+      "priceType": "fixed"
+    },
+    {
+      "id": "legacy-clothing-starch:shirt",
+      "serviceId": "legacy-clothing-starch",
+      "itemId": "shirt",
+      "amount": "50+",
+      "priceType": "starting",
+      "updatedAt": "2026-11-30T10:37:05.238Z"
+    },
+    {
+      "id": "legacy-clothing-starch:top",
+      "serviceId": "legacy-clothing-starch",
+      "itemId": "top",
+      "amount": "50+",
+      "priceType": "starting",
+      "updatedAt": "2026-11-30T10:37:08.246Z"
+    },
+    {
+      "id": "steam-ironing:shirt",
+      "serviceId": "steam-ironing",
+      "itemId": "shirt",
+      "amount": "12+",
+      "priceType": "starting",
+      "updatedAt": "2026-11-30T10:37:47.061Z"
+    },
+    {
+      "id": "steam-ironing:pant",
+      "serviceId": "steam-ironing",
+      "itemId": "pant",
+      "amount": "12+",
+      "priceType": "starting",
+      "updatedAt": "2026-11-30T10:37:51.983Z"
+    },
+    {
+      "id": "steam-ironing:top",
+      "serviceId": "steam-ironing",
+      "itemId": "top",
+      "amount": "12+",
+      "priceType": "starting",
+      "updatedAt": "2026-11-30T10:37:55.026Z"
+    },
+    {
+      "id": "steam-ironing:bottom",
+      "serviceId": "steam-ironing",
+      "itemId": "bottom",
+      "amount": "12+",
+      "priceType": "starting",
+      "updatedAt": "2026-11-30T10:37:58.860Z"
+    },
+    {
+      "id": "steam-ironing:shawl",
+      "serviceId": "steam-ironing",
+      "itemId": "shawl",
+      "amount": "10+",
+      "priceType": "starting",
+      "updatedAt": "2026-11-30T10:38:06.540Z"
+    },
+    {
+      "id": "steam-ironing:saree",
+      "serviceId": "steam-ironing",
+      "itemId": "saree",
+      "amount": "40+",
+      "priceType": "starting",
+      "updatedAt": "2026-11-30T10:38:25.789Z"
+    },
+    {
+      "id": "steam-ironing:blouse",
+      "serviceId": "steam-ironing",
+      "itemId": "blouse",
+      "amount": "10+",
+      "priceType": "starting",
+      "updatedAt": "2026-11-30T10:38:32.230Z"
+    }
+  ],
+  "updatedAt": "2026-11-30T11:52:17.701Z"
 }
