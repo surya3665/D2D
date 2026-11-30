@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { Shirt, WashingMachine, SprayCan, Phone, MessageCircle, Sparkles, Package, Shirt as FabricRoll } from "lucide-react";
-import type { Catalog, LaundryService, PriceItem, PriceTopic } from "./types";
+import { Phone } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import { TbIroningSteam, TbWashMachine } from "react-icons/tb";
+import { MdDryCleaning, MdLocalLaundryService } from "react-icons/md";
+import type { Catalog, LaundryItem, LaundryPrice, LaundryService } from "./types";
 import {
   downloadCatalog,
   loadAdminDraft,
@@ -15,16 +18,37 @@ import {
 } from "./lib/catalog";
 
 type View = "prices" | "admin";
-type AdminTab = "overview" | "topics" | "services" | "items";
+type AdminTab = "overview" | "services" | "items";
 
-const serviceIconComponents = { sparkles: Sparkles, package: Package, shirt: Shirt, roll: FabricRoll, basket: WashingMachine, spray: SprayCan };
-const itemDisplayName = (item: PriceItem) => item.tamilName?.trim() ? `${item.name} (${item.tamilName.trim()})` : item.name;
+const serviceIconComponents = {
+  sparkles: TbIroningSteam,
+  package: TbWashMachine,
+  shirt: MdDryCleaning,
+  basket: MdLocalLaundryService,
+};
+const itemDisplayName = (item: LaundryItem) => item.tamilName?.trim() ? `${item.name} (${item.tamilName.trim()})` : item.name;
 const whatsappUrl = (phone: string) => `https://wa.me/${phone.replace(/\D/g, "")}`;
 
 const money = (value: string) => {
   if (!value || value === "—") return "—";
   return value.startsWith("₹") ? value : `₹${value}`;
 };
+
+function ServiceIcon({ icon, serviceName }: { icon: string; serviceName?: string }) {
+  const imageByService: Record<string, string> = {
+    "steam ironing": "steam-ironing.png",
+    "wash & ironing": "wash-ironing.png",
+    "dry cleaning": "dry-cleaning.png",
+    "household laundry": "Household-Laundry.png",
+    "wash & starch": "wash-starch.png",
+    starch: "starch.png",
+  };
+  const image = serviceName ? imageByService[serviceName.trim().toLowerCase()] : undefined;
+  if (image) return <img className="service-asset-icon" src={`${import.meta.env.BASE_URL}${image}`} alt="" />;
+  if (icon === "spray") return <img className="service-asset-icon" src={`${import.meta.env.BASE_URL}wash-starch.png`} alt="" />;
+  const Icon = serviceIconComponents[icon as keyof typeof serviceIconComponents];
+  return Icon ? <Icon aria-hidden="true" /> : <span aria-hidden="true">{icon}</span>;
+}
 
 function App() {
   const [published, setPublished] = useState<Catalog | null>(null);
@@ -96,12 +120,11 @@ function App() {
 
 function BrandHeader({ catalog, compact = false }: { catalog: Catalog; compact?: boolean }) {
   const services = [
-    { label: "Steam Ironing", icon: Sparkles },
-    { label: "Wash & Ironing", icon: Package },
-    { label: "Dry Cleaning", icon: Shirt },
-    { label: "Saree Roll Polishing", icon: FabricRoll },
-    { label: "Household Laundry", icon: WashingMachine },
-    { label: "Wash & Starch", icon: SprayCan },
+    { label: "Steam Ironing", icon: "sparkles" },
+    { label: "Wash & Ironing", icon: "package" },
+    { label: "Dry Cleaning", icon: "shirt" },
+    { label: "Household Laundry", icon: "basket" },
+    { label: "Wash & Starch", icon: "spray" },
   ];
 
   return (
@@ -115,7 +138,7 @@ function BrandHeader({ catalog, compact = false }: { catalog: Catalog; compact?:
       </div>
       <div className="brand-divider" aria-hidden="true" />
       <nav className="service-icons" aria-label="Laundry services">
-        {services.map(({ label, icon: Icon }) => <div className="service-icon" key={label} title={label} aria-label={label}><Icon aria-hidden="true" strokeWidth={2.3} /><span>{label}</span></div>)}
+        {services.map(({ label, icon }) => <div className="service-icon" key={label} title={label} aria-label={label}><ServiceIcon icon={icon} serviceName={label} /><span>{label}</span></div>)}
       </nav>
       <div className="phone-actions">
         <a className="phone-chip" href={`tel:${catalog.business.phone}`} aria-label={`Call us at ${catalog.business.phone}`}>
@@ -123,7 +146,7 @@ function BrandHeader({ catalog, compact = false }: { catalog: Catalog; compact?:
           <span className="phone-copy"><span>Call us</span><strong>{catalog.business.phone}</strong></span>
         </a>
         <a className="whatsapp-chip" href={whatsappUrl(catalog.business.phone)} target="_blank" rel="noreferrer" aria-label={`Message us on WhatsApp at ${catalog.business.phone}`}>
-          <MessageCircle aria-hidden="true" /><span>WhatsApp</span>
+          <FaWhatsapp aria-hidden="true" /><span>WhatsApp</span>
         </a>
       </div>
     </header>
@@ -133,21 +156,19 @@ function BrandHeader({ catalog, compact = false }: { catalog: Catalog; compact?:
 function CustomerPage({ catalog, onAdmin }: { catalog: Catalog; onAdmin: () => void }) {
   const [query, setQuery] = useState("");
   const [activeServiceId, setActiveServiceId] = useState("all");
-  const topics = catalog.topics;
-  const services = [...(catalog.services ?? [])].filter((service) => service.active).sort((a, b) => a.sortOrder - b.sortOrder);
+  const services = catalog.services.filter((service) => service.active).sort((a, b) => a.displayOrder - b.displayOrder);
   const activeService = services.find((service) => service.id === activeServiceId);
   const visibleServiceLists = useMemo(() => {
     const q = query.trim().toLowerCase();
     const selectedServices = activeService ? [activeService] : services;
     return selectedServices.map((service) => {
-      const topic = topics.find((entry) => entry.id === service.topicId && entry.active !== false);
-      if (!topic) return null;
-      const items = topic.items
-        .filter((item) => item.active !== false && (!q || `${item.name} ${item.tamilName ?? ""}`.toLowerCase().includes(q)))
-        .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
-      return { service, topic, items };
+      const items = catalog.items
+        .filter((item) => item.active && item.applicableServiceIds.includes(service.id) && (!q || `${item.name} ${item.tamilName}`.toLowerCase().includes(q)))
+        .sort((a, b) => a.sortOrder - b.sortOrder)
+        .map((item) => ({ item, price: catalog.prices.find((price) => price.serviceId === service.id && price.itemId === item.id) }));
+      return { service, items };
     }).filter((entry): entry is NonNullable<typeof entry> => !!entry && (entry.items.length > 0 || !q));
-  }, [topics, services, activeService, query]);
+  }, [catalog.items, catalog.prices, services, activeService, query]);
 
   return (
     <main className="customer-page">
@@ -170,28 +191,26 @@ function CustomerPage({ catalog, onAdmin }: { catalog: Catalog; onAdmin: () => v
           <div className="service-filters" role="tablist" aria-label="Filter prices by service">
             <button type="button" role="tab" aria-selected={activeServiceId === "all"} className={`service-filter ${activeServiceId === "all" ? "active" : ""}`} onClick={() => setActiveServiceId("all")}><span className="service-filter-icon">◎</span><span>All Prices</span></button>
             {services.map((service) => {
-              const Icon = serviceIconComponents[service.icon as keyof typeof serviceIconComponents];
-              return <button type="button" role="tab" aria-selected={activeServiceId === service.id} className={`service-filter ${activeServiceId === service.id ? "active" : ""}`} key={service.id} onClick={() => setActiveServiceId(service.id)}><span className="service-filter-icon">{Icon ? <Icon aria-hidden="true" /> : service.icon}</span><span>{service.name}</span></button>;
+              return <button type="button" role="tab" aria-selected={activeServiceId === service.id} className={`service-filter ${activeServiceId === service.id ? "active" : ""}`} key={service.id} onClick={() => setActiveServiceId(service.id)}><span className="service-filter-icon"><ServiceIcon icon={service.icon} serviceName={service.name} /></span><span>{service.name}</span></button>;
             })}
           </div>
         </div>
 
         <div className="price-list-title"><span className="eyebrow">PRICE LIST</span><h2>{activeService?.name ?? "All Prices"}</h2><p>{activeService ? `Showing ${activeService.name} prices` : "Clothing and household prices"}</p></div>
 
-        {visibleServiceLists.map(({ service, topic, items }) => {
-          const Icon = serviceIconComponents[service.icon as keyof typeof serviceIconComponents];
+        {visibleServiceLists.map(({ service, items }) => {
           return (
             <section className="service-price-card" key={service.id}>
               <header className="service-price-heading">
-                <span className="service-price-icon" aria-hidden="true">{Icon ? <Icon /> : service.icon}</span>
-                <div className="service-price-copy"><h2>{service.name}</h2><p>{topic.title} service rates</p></div>
+                <span className="service-price-icon" aria-hidden="true"><ServiceIcon icon={service.icon} serviceName={service.name} /></span>
+                <div className="service-price-copy"><h2>{service.name}</h2><p>{service.id === "household-laundry" ? "Household laundry prices" : "Clothing service prices"}</p></div>
                 <span className="service-item-count">{items.length} {items.length === 1 ? "item" : "items"}</span>
               </header>
               <div className="service-price-table-wrap">
                 <table className="service-price-table">
                   <thead><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
                   <tbody>
-                    {items.map((item) => <tr key={item.id}><td className="service-price-item">{itemDisplayName(item)}</td><td className="service-price-value">{money(item.prices[service.priceKey] ?? "—")}</td></tr>)}
+                    {items.map(({ item, price }) => <tr key={item.id}><td className="service-price-item">{itemDisplayName(item)}</td><td className="service-price-value">{money(price?.amount ?? "—")}</td></tr>)}
                   </tbody>
                 </table>
               </div>
@@ -202,7 +221,7 @@ function CustomerPage({ catalog, onAdmin }: { catalog: Catalog; onAdmin: () => v
         {visibleServiceLists.length === 0 && <div className="empty-state">No matching items. Try another search.</div>}
 
         <footer className="customer-footer">
-          <div className="footer-top"><div><strong>{catalog.business.doorDelivery}</strong><p>Call or WhatsApp us for bookings and enquiries.</p></div><div className="footer-contact-actions"><a href={`tel:${catalog.business.phone}`} className="footer-call" aria-label={`Call ${catalog.business.phone}`}>☎ {catalog.business.phone}</a><a href={whatsappUrl(catalog.business.phone)} target="_blank" rel="noreferrer" className="footer-whatsapp" aria-label={`Message us on WhatsApp at ${catalog.business.phone}`}><MessageCircle aria-hidden="true" /> WhatsApp</a></div></div>
+          <div className="footer-top"><div><strong>{catalog.business.doorDelivery}</strong><p>Call or WhatsApp us for bookings and enquiries.</p></div><div className="footer-contact-actions"><a href={`tel:${catalog.business.phone}`} className="footer-call" aria-label={`Call ${catalog.business.phone}`}>☎ {catalog.business.phone}</a><a href={whatsappUrl(catalog.business.phone)} target="_blank" rel="noreferrer" className="footer-whatsapp" aria-label={`Message us on WhatsApp at ${catalog.business.phone}`}><FaWhatsapp aria-hidden="true" /> WhatsApp</a></div></div>
           <div className="address-block"><span>📍</span><div><p>{catalog.business.address}</p><p className="tamil-address">{catalog.business.tamilAddress}</p></div></div>
           <div className="footer-bottom"><span>Thank you for choosing DAY TO DAY</span><button onClick={onAdmin}>Admin</button></div>
         </footer>
@@ -225,7 +244,7 @@ function Login({ onLogin, onBack }: { onLogin: (u: string, p: string) => boolean
         <img className="login-logo" src={`${import.meta.env.BASE_URL}logo.png`} alt="DAY TO DAY logo" />
         <span className="eyebrow">DAY TO DAY</span>
         <h1>Admin Login</h1>
-        <p>Sign in to manage topics, items and prices.</p>
+        <p>Sign in to manage services, items and prices.</p>
         <label>Username<input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" /></label>
         <label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" /></label>
         {error && <div className="form-error">{error}</div>}
@@ -245,196 +264,133 @@ function Admin({ catalog, setCatalog, publicUrl, onLogout, onReset }: {
   onReset: () => void;
 }) {
   const [tab, setTab] = useState<AdminTab>("overview");
-  const [topicTitle, setTopicTitle] = useState("");
-  const [topicIcon, setTopicIcon] = useState("🧺");
-  const [editingTopic, setEditingTopic] = useState<string | null>(null);
   const [serviceName, setServiceName] = useState("");
   const [serviceIcon, setServiceIcon] = useState("sparkles");
-  const [serviceTopicId, setServiceTopicId] = useState(catalog.topics[0]?.id ?? "");
-  const [servicePriceKey, setServicePriceKey] = useState("");
-  const [serviceSortOrder, setServiceSortOrder] = useState(String(catalog.services?.length ?? 6));
+  const [serviceOrder, setServiceOrder] = useState(String(catalog.services.length));
   const [serviceActive, setServiceActive] = useState(true);
   const [editingServiceId, setEditingServiceId] = useState<string | null>(null);
-  const [columnTopicId, setColumnTopicId] = useState(catalog.topics[0]?.id ?? "");
-  const [columnLabel, setColumnLabel] = useState("");
-  const [editingColumnKey, setEditingColumnKey] = useState<string | null>(null);
-  const [itemTopicId, setItemTopicId] = useState(catalog.topics[0]?.id ?? "");
   const [itemName, setItemName] = useState("");
   const [itemTamilName, setItemTamilName] = useState("");
+  const [itemGroup, setItemGroup] = useState<"clothing" | "household">("clothing");
   const [itemActive, setItemActive] = useState(true);
-  const [itemServiceKeys, setItemServiceKeys] = useState<string[]>((catalog.services ?? []).filter((service) => service.topicId === (catalog.topics[0]?.id ?? "")).map((service) => service.priceKey));
-  const [itemPrices, setItemPrices] = useState<Record<string, string>>({});
-  const [editingItem, setEditingItem] = useState<{ topicId: string; itemId: string } | null>(null);
+  const [itemServiceIds, setItemServiceIds] = useState<string[]>([]);
+  const [editingItemId, setEditingItemId] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
   const [showQR, setShowQR] = useState(false);
   const [importError, setImportError] = useState("");
 
-  const totalItems = catalog.topics.reduce((sum, topic) => sum + topic.items.length, 0);
-  const updateTopic = (topicId: string, updater: (topic: PriceTopic) => PriceTopic) => {
-    setCatalog({ ...catalog, topics: catalog.topics.map((topic) => topic.id === topicId ? updater(topic) : topic) });
-  };
+  const totalPrices = catalog.prices.length;
+  const recentlyUpdated = [
+    ...catalog.services.map((entry) => ({ id: entry.id, label: entry.name, kind: "Service", updatedAt: entry.updatedAt })),
+    ...catalog.items.map((entry) => ({ id: entry.id, label: itemDisplayName(entry), kind: "Item", updatedAt: entry.updatedAt })),
+  ].filter((entry) => entry.updatedAt).sort((a, b) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? "")).slice(0, 5);
 
-  const resetServiceForm = () => { setServiceName(""); setServiceIcon("sparkles"); setServicePriceKey(""); setServiceSortOrder(String(catalog.services?.length ?? 0)); setServiceActive(true); setEditingServiceId(null); };
-  const saveService = (e: FormEvent) => {
-    e.preventDefault();
+  const resetServiceForm = () => { setServiceName(""); setServiceIcon("sparkles"); setServiceOrder(String(catalog.services.length)); setServiceActive(true); setEditingServiceId(null); };
+  const saveService = (event: FormEvent) => {
+    event.preventDefault();
     const name = serviceName.trim();
-    const topic = catalog.topics.find((entry) => entry.id === serviceTopicId);
-    if (!name || !topic || !servicePriceKey) return;
-    const service: LaundryService = { id: editingServiceId ?? makeId(name), name, icon: serviceIcon, active: serviceActive, sortOrder: Number(serviceSortOrder) || 0, topicId: topic.id, priceKey: servicePriceKey };
-    const services = catalog.services ?? [];
-    setCatalog({
-      ...catalog,
-      services: editingServiceId ? services.map((entry) => entry.id === editingServiceId ? service : entry) : [...services, service],
-      topics: catalog.topics.map((entry) => entry.id === topic.id ? { ...entry, columns: entry.columns.map((column) => column.key === servicePriceKey ? { ...column, label: name } : column) } : entry),
-    });
+    if (!name) return;
+    if (catalog.services.some((service) => service.id !== editingServiceId && service.name.toLowerCase() === name.toLowerCase())) {
+      setNotice("A service with this name already exists.");
+      return;
+    }
+    const now = new Date().toISOString();
+    const service: LaundryService = { id: editingServiceId ?? makeId(name), name, icon: serviceIcon, active: serviceActive, displayOrder: Number(serviceOrder) || 0, updatedAt: now };
+    setCatalog({ ...catalog, services: editingServiceId ? catalog.services.map((entry) => entry.id === editingServiceId ? service : entry) : [...catalog.services, service] });
     setNotice(editingServiceId ? "Service updated." : "Service added.");
     resetServiceForm();
   };
 
   const editService = (service: LaundryService) => {
-    setEditingServiceId(service.id); setServiceName(service.name); setServiceIcon(service.icon); setServiceTopicId(service.topicId); setServicePriceKey(service.priceKey); setServiceSortOrder(String(service.sortOrder)); setServiceActive(service.active);
+    setEditingServiceId(service.id); setServiceName(service.name); setServiceIcon(service.icon); setServiceOrder(String(service.displayOrder)); setServiceActive(service.active);
     document.getElementById("service-form")?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
   const deleteService = (service: LaundryService) => {
-    if (!window.confirm(`Delete the “${service.name}” customer filter? Existing prices will remain in All Prices.`)) return;
-    setCatalog({ ...catalog, services: (catalog.services ?? []).filter((entry) => entry.id !== service.id) });
+    const linkedPrices = catalog.prices.filter((price) => price.serviceId === service.id).length;
+    if (!window.confirm(`Delete “${service.name}” and its ${linkedPrices} prices?`)) return;
+    setCatalog({
+      ...catalog,
+      services: catalog.services.filter((entry) => entry.id !== service.id),
+      items: catalog.items.map((item) => ({ ...item, applicableServiceIds: item.applicableServiceIds.filter((id) => id !== service.id) })),
+      prices: catalog.prices.filter((price) => price.serviceId !== service.id),
+    });
     if (editingServiceId === service.id) resetServiceForm();
-    setNotice("Service deleted. Existing catalog prices were preserved.");
+    setNotice("Service and its prices deleted.");
   };
 
-  const resetColumnForm = () => { setColumnLabel(""); setEditingColumnKey(null); };
-  const saveColumn = (e: FormEvent) => {
-    e.preventDefault();
-    const topic = catalog.topics.find((entry) => entry.id === columnTopicId);
-    const label = columnLabel.trim();
-    if (!topic || !label) return;
-
-    if (editingColumnKey) {
-      updateTopic(topic.id, (entry) => ({
-        ...entry,
-        columns: entry.columns.map((column) => column.key === editingColumnKey ? { ...column, label } : column),
-      }));
-      setNotice("Price column updated.");
-    } else {
-      const baseKey = makeId(label).replace(/-/g, "") || "price";
-      const key = topic.columns.some((column) => column.key === baseKey) ? `${baseKey}${Date.now().toString(36)}` : baseKey;
-      updateTopic(topic.id, (entry) => ({
-        ...entry,
-        columns: [...entry.columns, { key, label }],
-        items: entry.items.map((item) => ({ ...item, prices: { ...item.prices, [key]: "—" } })),
-      }));
-      setNotice(`${label} column added to ${topic.title}.`);
-    }
-    resetColumnForm();
-  };
-
-  const editColumn = (topic: PriceTopic, columnKey: string, label: string) => {
-    setColumnTopicId(topic.id);
-    setEditingColumnKey(columnKey);
-    setColumnLabel(label);
-    document.getElementById("column-form")?.scrollIntoView({ behavior: "smooth", block: "center" });
-  };
-
-  const deleteColumn = (topic: PriceTopic, columnKey: string, label: string) => {
-    const linkedService = (catalog.services ?? []).find((service) => service.topicId === topic.id && service.priceKey === columnKey);
-    if (linkedService) {
-      setNotice(`Remove the “${linkedService.name}” service filter before deleting its price column.`);
+  const resetItemForm = () => { setItemName(""); setItemTamilName(""); setItemGroup("clothing"); setItemActive(true); setItemServiceIds([]); setEditingItemId(null); };
+  const saveItem = (event: FormEvent) => {
+    event.preventDefault();
+    const name = itemName.trim();
+    if (!name) return;
+    if (catalog.items.some((item) => item.id !== editingItemId && item.group === itemGroup && item.name.toLowerCase() === name.toLowerCase())) {
+      setNotice("An item with this name already exists in this group.");
       return;
     }
-    if (topic.columns.length <= 1) {
-      setNotice("A topic must keep at least one price column.");
-      return;
-    }
-    if (!window.confirm(`Delete the “${label}” column and its prices from all ${topic.items.length} items?`)) return;
-    updateTopic(topic.id, (entry) => ({
-      ...entry,
-      columns: entry.columns.filter((column) => column.key !== columnKey),
-      items: entry.items.map((item) => {
-        const prices = { ...item.prices };
-        delete prices[columnKey];
-        return { ...item, prices };
-      }),
-    }));
-    if (editingColumnKey === columnKey) resetColumnForm();
-    setNotice("Price column deleted.");
-  };
-
-
-  const resetTopicForm = () => { setTopicTitle(""); setTopicIcon("🧺"); setEditingTopic(null); };
-  const saveTopic = (e: FormEvent) => {
-    e.preventDefault();
-    if (!topicTitle.trim()) return;
-    if (editingTopic) {
-      updateTopic(editingTopic, (topic) => ({ ...topic, title: topicTitle.trim(), icon: topicIcon }));
-      setNotice("Topic updated in this browser.");
-    } else {
-      const id = makeId(topicTitle);
-      setCatalog({ ...catalog, topics: [...catalog.topics, { id, title: topicTitle.trim(), icon: topicIcon, columns: [{ key: "amountRate", label: "Amount / Rate" }], items: [] }] });
-      setNotice("Topic added.");
-    }
-    resetTopicForm();
-  };
-
-  const editTopic = (topic: PriceTopic) => {
-    setEditingTopic(topic.id); setTopicTitle(topic.title); setTopicIcon(topic.icon);
-    document.getElementById("topic-form")?.scrollIntoView({ behavior: "smooth", block: "center" });
-  };
-
-  const deleteTopic = (topic: PriceTopic) => {
-    if (!window.confirm(`Delete "${topic.title}" and all ${topic.items.length} items inside it?`)) return;
-    setCatalog({ ...catalog, topics: catalog.topics.filter((entry) => entry.id !== topic.id) });
-    setNotice("Topic deleted.");
-  };
-
-  const resetItemForm = () => { setItemName(""); setItemTamilName(""); setItemPrices({}); setItemActive(true); setItemServiceKeys((catalog.services ?? []).filter((service) => service.topicId === itemTopicId).map((service) => service.priceKey)); setEditingItem(null); };
-  const saveItem = (e: FormEvent) => {
-    e.preventDefault();
-    const topic = catalog.topics.find((entry) => entry.id === itemTopicId);
-    if (!topic || !itemName.trim()) return;
-    const applicableKeys = new Set(itemServiceKeys);
-    const servicePriceKeys = new Set((catalog.services ?? []).filter((service) => service.topicId === topic.id).map((service) => service.priceKey));
-    const prices = Object.fromEntries(topic.columns.map((column) => [column.key, servicePriceKeys.has(column.key)
-      ? (applicableKeys.has(column.key) ? (itemPrices[column.key]?.trim() || "—") : "—")
-      : (itemPrices[column.key]?.trim() || "—")]));
-    if (editingItem) {
-      updateTopic(editingItem.topicId, (entry) => ({ ...entry, items: entry.items.map((item) => item.id === editingItem.itemId ? { ...item, name: itemName.trim(), tamilName: itemTamilName.trim(), active: itemActive, group: topic.id === "household" ? "household" : "clothing", prices } : item) }));
-      setNotice("Item and prices updated.");
-    } else {
-      const item: PriceItem = { id: makeId(itemName), name: itemName.trim(), tamilName: itemTamilName.trim(), active: itemActive, group: topic.id === "household" ? "household" : "clothing", sortOrder: topic.items.length, prices };
-      updateTopic(itemTopicId, (entry) => ({ ...entry, items: [...entry.items, item] }));
-      setNotice("Item added.");
-    }
+    const current = catalog.items.find((item) => item.id === editingItemId);
+    const item: LaundryItem = {
+      id: editingItemId ?? makeId(name), name, tamilName: itemTamilName.trim(), group: itemGroup, active: itemActive,
+      sortOrder: current?.sortOrder ?? catalog.items.filter((entry) => entry.group === itemGroup).length,
+      applicableServiceIds: [...new Set(itemServiceIds)], updatedAt: new Date().toISOString(),
+    };
+    setCatalog({
+      ...catalog,
+      items: editingItemId ? catalog.items.map((entry) => entry.id === editingItemId ? item : entry) : [...catalog.items, item],
+      prices: catalog.prices,
+    });
+    setNotice(editingItemId ? "Item updated." : "Item added.");
     resetItemForm();
   };
 
-  const editItem = (topic: PriceTopic, item: PriceItem) => {
-    setEditingItem({ topicId: topic.id, itemId: item.id });
-    setItemTopicId(topic.id); setItemName(item.name); setItemTamilName(item.tamilName ?? ""); setItemActive(item.active !== false); setItemPrices({ ...item.prices });
-    setItemServiceKeys((catalog.services ?? []).filter((service) => service.topicId === topic.id && item.prices[service.priceKey] && item.prices[service.priceKey] !== "—").map((service) => service.priceKey));
+  const editItem = (item: LaundryItem) => {
+    setEditingItemId(item.id); setItemName(item.name); setItemTamilName(item.tamilName); setItemGroup(item.group); setItemActive(item.active); setItemServiceIds([...item.applicableServiceIds]);
     document.getElementById("item-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const deleteItem = (topic: PriceTopic, item: PriceItem) => {
-    if (!window.confirm(`Delete "${item.name}"?`)) return;
-    updateTopic(topic.id, (entry) => ({ ...entry, items: entry.items.filter((row) => row.id !== item.id) }));
-    setNotice("Item deleted.");
+  const deleteItem = (item: LaundryItem) => {
+    if (!window.confirm(`Delete “${item.name}” and all its prices?`)) return;
+    setCatalog({ ...catalog, items: catalog.items.filter((entry) => entry.id !== item.id), prices: catalog.prices.filter((price) => price.itemId !== item.id) });
+    if (editingItemId === item.id) resetItemForm();
+    setNotice("Item and its prices deleted.");
   };
 
-  const changeItemTopic = (id: string) => {
-    setItemTopicId(id); setItemPrices({}); setItemServiceKeys((catalog.services ?? []).filter((service) => service.topicId === id).map((service) => service.priceKey));
+  const toggleItemService = (serviceId: string, checked: boolean) => {
+    setItemServiceIds((ids) => checked ? [...new Set([...ids, serviceId])] : ids.filter((id) => id !== serviceId));
+  };
+
+  const updatePrice = (serviceId: string, itemId: string, rawValue: string) => {
+    const value = rawValue.trim();
+    const now = new Date().toISOString();
+    const pairMatches = (price: LaundryPrice) => price.serviceId === serviceId && price.itemId === itemId;
+    if (!value || value === "—") {
+      setCatalog({ ...catalog, prices: catalog.prices.filter((price) => !pairMatches(price)) });
+      return;
+    }
+    const priceType: LaundryPrice["priceType"] = /\bper\s+kg\b/i.test(value) ? "perKg" : /\+/.test(value) ? "starting" : "fixed";
+    const unit = /\bper\s+kg\b/i.test(value) ? "kg" : /\bper\s+(?:piece|pieces|item|items)\b/i.test(value) ? "piece" : undefined;
+    const price: LaundryPrice = { id: `${serviceId}:${itemId}`, serviceId, itemId, amount: value, priceType, unit, updatedAt: now };
+    setCatalog({
+      ...catalog,
+      prices: [...catalog.prices.filter((entry) => !pairMatches(entry)), price],
+      items: catalog.items.map((item) => item.id === itemId ? { ...item, applicableServiceIds: item.applicableServiceIds.includes(serviceId) ? item.applicableServiceIds : [...item.applicableServiceIds, serviceId], updatedAt: now } : item),
+      services: catalog.services.map((service) => service.id === serviceId ? { ...service, updatedAt: now } : service),
+    });
   };
 
   const importCatalog = async (file?: File) => {
     if (!file) return;
     try {
-      const parsed = normalizeCatalog(JSON.parse(await file.text()) as Catalog);
-      if (!parsed.business || !Array.isArray(parsed.topics)) throw new Error("Invalid catalogue format.");
-      setCatalog(parsed); setImportError(""); setNotice("Catalogue imported.");
+      setCatalog(normalizeCatalog(JSON.parse(await file.text())));
+      setImportError(""); setNotice("Catalogue imported.");
     } catch (error) {
       setImportError(error instanceof Error ? error.message : "Could not import this file.");
     }
   };
+
+  const configuredPricesByService = (serviceId: string) => catalog.prices.filter((price) => price.serviceId === serviceId).length;
+  const sortedServices = [...catalog.services].sort((a, b) => a.displayOrder - b.displayOrder);
+  const sortedItems = [...catalog.items].sort((a, b) => a.group.localeCompare(b.group) || a.sortOrder - b.sortOrder || a.name.localeCompare(b.name));
 
   return (
     <main className="admin-page">
@@ -448,16 +404,17 @@ function Admin({ catalog, setCatalog, publicUrl, onLogout, onReset }: {
         {notice && <div className="notice-bar">{notice}<button onClick={() => setNotice("")}>×</button></div>}
 
         <nav className="admin-tabs">
-          {(["overview", "topics", "services", "items"] as AdminTab[]).map((value) => <button key={value} className={tab === value ? "selected" : ""} onClick={() => setTab(value)}>{value[0].toUpperCase() + value.slice(1)}</button>)}
+          {(["overview", "services", "items"] as AdminTab[]).map((value) => <button key={value} className={tab === value ? "selected" : ""} onClick={() => setTab(value)}>{value[0].toUpperCase() + value.slice(1)}</button>)}
         </nav>
 
         {tab === "overview" && (
           <div className="admin-content">
             <div className="stats-grid">
-              <Stat label="Topics" value={catalog.topics.length} icon="🗂️" />
-              <Stat label="Laundry items" value={totalItems} icon="👕" />
-              <Stat label="Price fields" value={catalog.topics.reduce((sum, topic) => sum + topic.items.length * topic.columns.length, 0)} icon="₹" />
+              <Stat label="Services" value={catalog.services.length} icon="🧺" />
+              <Stat label="Items" value={catalog.items.length} icon="👕" />
+              <Stat label="Configured prices" value={totalPrices} icon="₹" />
             </div>
+            <section className="admin-card"><h2>Recently updated</h2>{recentlyUpdated.length ? <div className="managed-list">{recentlyUpdated.map((entry) => <div className="managed-row" key={`${entry.kind}-${entry.id}`}><div className="managed-main"><strong>{entry.label}</strong><small>{entry.kind} · {new Date(entry.updatedAt!).toLocaleString()}</small></div></div>)}</div> : <p>No recent service or item edits yet.</p>}</section>
             <div className="admin-card publish-card">
               <div><span className="eyebrow">QR CODE</span><h2>Customer price-list QR</h2><p>Print this QR code on the back of your visiting card. It opens the public price-list page.</p></div>
               <button className="secondary-button" onClick={() => setShowQR((value) => !value)}>{showQR ? "Hide QR code" : "Generate QR code"}</button>
@@ -465,99 +422,49 @@ function Admin({ catalog, setCatalog, publicUrl, onLogout, onReset }: {
             </div>
             <div className="admin-card">
               <h2>Publish changes for customers</h2>
-              <p>Export your edited catalogue. Replace <code>public/catalog.json</code> in this project with the downloaded file, then build and redeploy the website. This is required because there is no backend.</p>
-              <ol className="publish-steps"><li>Click <b>Export catalogue</b>.</li><li>Replace <code>public/catalog.json</code> with the downloaded <code>catalog.json</code>.</li><li>Run <code>npm run build</code> and redeploy the <code>dist</code> folder to your static host.</li></ol>
-              <div className="button-row">
-                <button className="secondary-button" onClick={() => downloadCatalog(catalog)}>↓ Download updated catalog.json</button>
-                <label className="upload-button">↑ Import catalog.json<input type="file" accept="application/json,.json" onChange={(e) => void importCatalog(e.target.files?.[0])} /></label>
-                <button className="text-button danger-text" onClick={() => { if (window.confirm("Discard local draft and reload the currently published catalogue?")) onReset(); }}>Reset local draft</button>
-              </div>
+              <p>Drafts are stored only in this browser. Export your catalogue and redeploy the website to publish changes for customers on other devices.</p>
+              <ol className="publish-steps"><li>Click <b>Export catalogue</b>.</li><li>Replace <code>public/catalog.json</code> with the downloaded <code>catalog.json</code>.</li><li>Run <code>npm run build</code> and redeploy the <code>dist</code> folder.</li></ol>
+              <div className="button-row"><button className="secondary-button" onClick={() => downloadCatalog(catalog)}>↓ Download updated catalog.json</button><label className="upload-button">↑ Import catalog.json<input type="file" accept="application/json,.json" onChange={(e) => void importCatalog(e.target.files?.[0])} /></label><button className="text-button danger-text" onClick={() => { if (window.confirm("Discard local draft and reload the currently published catalogue?")) onReset(); }}>Reset local draft</button></div>
               {importError && <div className="form-error">{importError}</div>}
             </div>
-            <div className="admin-card warning-card"><strong>Important: no-backend limitation</strong><p>Drafts are stored only in this browser. Customers on other phones see the published <code>public/catalog.json</code>, not this device's draft, until you replace the file and redeploy. The default login is a front-end gate, not secure authentication.</p></div>
-          </div>
-        )}
-
-        {tab === "topics" && (
-          <div className="admin-content two-column-admin">
-            <section className="admin-card">
-              <h2>{editingTopic ? "Edit topic" : "Add new topic"}</h2>
-              <form id="topic-form" onSubmit={saveTopic} className="admin-form">
-                <label>Topic name<input value={topicTitle} onChange={(e) => setTopicTitle(e.target.value)} placeholder="e.g. Premium Services" required /></label>
-                <label>Icon / emoji<input value={topicIcon} onChange={(e) => setTopicIcon(e.target.value)} maxLength={8} /></label>
-                <div className="button-row"><button className="primary-button" type="submit">{editingTopic ? "Save topic" : "Add topic"}</button>{editingTopic && <button type="button" className="outline-button" onClick={resetTopicForm}>Cancel</button>}</div>
-              </form>
-              <p className="helper-text">New topics start with one “Amount / Rate” price column. You can add items and prices under that topic.</p>
-            </section>
-            <section className="admin-card">
-              <h2>Existing topics ({catalog.topics.length})</h2>
-              <div className="managed-list">
-                {catalog.topics.map((topic) => <div className="managed-row" key={topic.id}><span className="managed-icon">{topic.icon}</span><div className="managed-main"><strong>{topic.title}</strong><small>{topic.items.length} items · {topic.columns.length} price columns</small></div><button className="small-action" onClick={() => editTopic(topic)}>Edit</button><button className="small-action delete" onClick={() => deleteTopic(topic)}>Delete</button></div>)}
-              </div>
-            </section>
-            <section className="admin-card">
-              <h2>{editingColumnKey ? "Edit price column" : "Add a price column"}</h2>
-              <form id="column-form" onSubmit={saveColumn} className="admin-form">
-                <label>Topic<select value={columnTopicId} disabled={!!editingColumnKey} onChange={(e) => setColumnTopicId(e.target.value)}>{catalog.topics.map((topic) => <option key={topic.id} value={topic.id}>{topic.title}</option>)}</select></label>
-                <label>Column name<input value={columnLabel} onChange={(e) => setColumnLabel(e.target.value)} placeholder="e.g. Ironing" required /></label>
-                <div className="button-row"><button className="primary-button" type="submit" disabled={!catalog.topics.length}>{editingColumnKey ? "Save column" : "Add column"}</button>{editingColumnKey && <button type="button" className="outline-button" onClick={resetColumnForm}>Cancel</button>}</div>
-              </form>
-              <p className="helper-text">Column changes update the item price forms and customer table. New columns start with “—” for existing items.</p>
-            </section>
-            <section className="admin-card">
-              <h2>Manage price columns</h2>
-              <p className="helper-text">Changes show on the customer page in this browser immediately. To update customers on other devices, export the catalog and redeploy the site.</p>
-              <div className="managed-list">
-                {catalog.topics.flatMap((topic) => topic.columns.map((column) => ({ topic, column }))).map(({ topic, column }) => <div className="managed-row" key={`${topic.id}-${column.key}`}><div className="managed-main"><strong>{column.label}</strong><small>{topic.title}</small></div><button className="small-action" onClick={() => editColumn(topic, column.key, column.label)}>Edit</button><button className="small-action delete" onClick={() => deleteColumn(topic, column.key, column.label)}>Delete</button></div>)}
-              </div>
-            </section>
+            <div className="admin-card warning-card"><strong>Important: no-backend limitation</strong><p>Local drafts do not synchronize to other devices until the exported catalogue is redeployed. The default login is a front-end gate, not secure authentication.</p></div>
           </div>
         )}
 
         {tab === "services" && (
-          <div className="admin-content two-column-admin">
-            <section className="admin-card">
-              <h2>{editingServiceId ? "Edit service" : "Add service filter"}</h2>
-              <form id="service-form" onSubmit={saveService} className="admin-form">
-                <label>Service name<input value={serviceName} onChange={(e) => setServiceName(e.target.value)} placeholder="e.g. Steam Ironing" required /></label>
-                <label>Icon<select value={serviceIcon} onChange={(e) => setServiceIcon(e.target.value)}><option value="sparkles">Steam Ironing</option><option value="package">Wash & Ironing</option><option value="shirt">Dry Cleaning</option><option value="roll">Saree Roll Polishing</option><option value="basket">Household Laundry</option><option value="spray">Wash & Starch</option></select></label>
-                <label>Price list<select value={serviceTopicId} onChange={(e) => { const id = e.target.value; setServiceTopicId(id); setServicePriceKey(catalog.topics.find((topic) => topic.id === id)?.columns[0]?.key ?? ""); }}>{catalog.topics.map((topic) => <option key={topic.id} value={topic.id}>{topic.title}</option>)}</select></label>
-                <label>Price column<select value={servicePriceKey} onChange={(e) => setServicePriceKey(e.target.value)}>{catalog.topics.find((topic) => topic.id === serviceTopicId)?.columns.map((column) => <option key={column.key} value={column.key}>{column.label}</option>)}</select></label>
-                <label>Display order<input type="number" value={serviceSortOrder} onChange={(e) => setServiceSortOrder(e.target.value)} /></label>
-                <label className="checkbox-label"><input type="checkbox" checked={serviceActive} onChange={(e) => setServiceActive(e.target.checked)} /> Show this service to customers</label>
-                <div className="button-row"><button className="primary-button" type="submit" disabled={!catalog.topics.length}>{editingServiceId ? "Save service" : "Add service"}</button>{editingServiceId && <button type="button" className="outline-button" onClick={resetServiceForm}>Cancel</button>}</div>
-              </form>
-              <p className="helper-text">Each customer filter displays the selected price column for its assigned price list.</p>
-            </section>
-            <section className="admin-card">
-              <h2>Services ({catalog.services?.length ?? 0})</h2>
-              <div className="managed-list">
-                {[...(catalog.services ?? [])].sort((a, b) => a.sortOrder - b.sortOrder).map((service) => <div className="managed-row" key={service.id}><span className="managed-icon">{serviceIconComponents[service.icon as keyof typeof serviceIconComponents] ? (() => { const Icon = serviceIconComponents[service.icon as keyof typeof serviceIconComponents]; return <Icon size={18} />; })() : service.icon}</span><div className="managed-main"><strong>{service.name}{service.active ? "" : " · Hidden"}</strong><small>{catalog.topics.find((topic) => topic.id === service.topicId)?.title} · {catalog.topics.find((topic) => topic.id === service.topicId)?.columns.find((column) => column.key === service.priceKey)?.label ?? service.priceKey} · Order {service.sortOrder}</small></div><button className="small-action" onClick={() => editService(service)}>Edit</button><button className="small-action delete" onClick={() => deleteService(service)}>Delete</button></div>)}
-              </div>
-            </section>
+          <div className="admin-content">
+            <div className="two-column-admin">
+              <section className="admin-card">
+                <h2>{editingServiceId ? "Edit service" : "Add service"}</h2>
+                <form id="service-form" onSubmit={saveService} className="admin-form">
+                  <label>Service name<input value={serviceName} onChange={(event) => setServiceName(event.target.value)} placeholder="e.g. Steam Ironing" required /></label>
+                  <label>Icon<select value={serviceIcon} onChange={(event) => setServiceIcon(event.target.value)}><option value="sparkles">Steam Ironing</option><option value="package">Wash & Ironing</option><option value="shirt">Dry Cleaning</option><option value="basket">Household Laundry</option><option value="spray">Wash & Starch</option></select></label>
+                  <label>Display order<input type="number" value={serviceOrder} onChange={(event) => setServiceOrder(event.target.value)} /></label>
+                  <label className="checkbox-label"><input type="checkbox" checked={serviceActive} onChange={(event) => setServiceActive(event.target.checked)} /> Show service to customers</label>
+                  <div className="button-row"><button className="primary-button" type="submit">{editingServiceId ? "Save service" : "Add service"}</button>{editingServiceId && <button type="button" className="outline-button" onClick={resetServiceForm}>Cancel</button>}</div>
+                </form>
+              </section>
+              <section className="admin-card"><h2>Services ({catalog.services.length})</h2><div className="managed-list">{sortedServices.map((service) => <div className="managed-row" key={service.id}><span className="managed-icon"><ServiceIcon icon={service.icon} serviceName={service.name} /></span><div className="managed-main"><strong>{service.name}{service.active ? "" : " · Hidden"}</strong><small>Order {service.displayOrder} · {configuredPricesByService(service.id)} configured prices</small></div><button className="small-action" onClick={() => editService(service)}>Edit</button><button className="small-action delete" onClick={() => deleteService(service)}>Delete</button></div>)}</div></section>
+            </div>
+            <h2 className="admin-section-title">Service-wise item prices</h2>
+            {sortedServices.map((service) => <details className="admin-card service-price-manager" key={service.id}><summary><strong>{service.name}</strong><span>{configuredPricesByService(service.id)} configured prices</span></summary><div className="service-price-admin-list">{sortedItems.map((item) => { const price = catalog.prices.find((entry) => entry.serviceId === service.id && entry.itemId === item.id); return <div className="service-price-admin-row" key={item.id}><div className="managed-main"><strong>{itemDisplayName(item)}</strong><small>{item.group === "household" ? "Household item" : "Clothing item"}{item.active ? "" : " · Hidden from customers"}</small></div><label className="service-price-input-label"><span className="sr-only">{service.name} price for {item.name}</span><input value={price?.amount ?? ""} onChange={(event) => updatePrice(service.id, item.id, event.target.value)} placeholder="— / ₹40+ / ₹150 per kg" /></label>{price && <button className="small-action delete" onClick={() => updatePrice(service.id, item.id, "")}>Clear</button>}</div>; })}</div></details>)}
           </div>
         )}
 
         {tab === "items" && (
           <div className="admin-content two-column-admin">
             <section className="admin-card">
-              <h2>{editingItem ? "Edit item & prices" : "Add new item"}</h2>
+              <h2>{editingItemId ? "Edit item" : "Add item"}</h2>
               <form id="item-form" onSubmit={saveItem} className="admin-form">
-                <label>Price list<select value={itemTopicId} disabled={!!editingItem} onChange={(e) => changeItemTopic(e.target.value)}>{catalog.topics.map((topic) => <option key={topic.id} value={topic.id}>{topic.title}</option>)}</select></label>
-                <label>English Item Name<input value={itemName} onChange={(e) => setItemName(e.target.value)} placeholder="e.g. Shirt" required /></label>
-                <label>Tamil Item Name<input value={itemTamilName} onChange={(e) => setItemTamilName(e.target.value)} placeholder="e.g. ஷர்ட்" lang="ta" /></label>
-                <label className="checkbox-label"><input type="checkbox" checked={itemActive} onChange={(e) => setItemActive(e.target.checked)} /> Show this item to customers</label>
-                <fieldset className="service-assignment"><legend>Applicable services</legend>{(catalog.services ?? []).filter((service) => service.topicId === itemTopicId).map((service) => <label className="checkbox-label" key={service.id}><input type="checkbox" checked={itemServiceKeys.includes(service.priceKey)} onChange={(e) => setItemServiceKeys(e.target.checked ? [...new Set([...itemServiceKeys, service.priceKey])] : itemServiceKeys.filter((key) => key !== service.priceKey))} /> {service.name}</label>)}</fieldset>
-                {catalog.topics.find((topic) => topic.id === itemTopicId)?.columns.map((column) => { const isAssignedServicePrice = (catalog.services ?? []).some((service) => service.topicId === itemTopicId && service.priceKey === column.key); return <label key={column.key}>{column.label}<input value={itemPrices[column.key] ?? ""} disabled={isAssignedServicePrice && !itemServiceKeys.includes(column.key)} onChange={(e) => setItemPrices({ ...itemPrices, [column.key]: e.target.value })} placeholder={isAssignedServicePrice && !itemServiceKeys.includes(column.key) ? "Not applicable" : "e.g. 50, 150 per kg"} /></label>; })}
-                <div className="button-row"><button className="primary-button" type="submit" disabled={!catalog.topics.length}>{editingItem ? "Save item" : "Add item"}</button>{editingItem && <button type="button" className="outline-button" onClick={resetItemForm}>Cancel</button>}</div>
+                <label>English Item Name<input value={itemName} onChange={(event) => setItemName(event.target.value)} placeholder="e.g. Shirt" required /></label>
+                <label>Tamil Item Name<input value={itemTamilName} onChange={(event) => setItemTamilName(event.target.value)} placeholder="e.g. ஷர்ட்" lang="ta" /></label>
+                <label>Item group<select value={itemGroup} onChange={(event) => setItemGroup(event.target.value as "clothing" | "household")}><option value="clothing">Clothing</option><option value="household">Household</option></select></label>
+                <label className="checkbox-label"><input type="checkbox" checked={itemActive} onChange={(event) => setItemActive(event.target.checked)} /> Show item to customers</label>
+                <fieldset className="service-assignment"><legend>Applicable services</legend>{sortedServices.map((service) => <label className="checkbox-label" key={service.id}><input type="checkbox" checked={itemServiceIds.includes(service.id)} onChange={(event) => toggleItemService(service.id, event.target.checked)} /> {service.name}</label>)}</fieldset>
+                <div className="button-row"><button className="primary-button" type="submit">{editingItemId ? "Save item" : "Add item"}</button>{editingItemId && <button type="button" className="outline-button" onClick={resetItemForm}>Cancel</button>}</div>
               </form>
             </section>
-            <section className="admin-card">
-              <h2>Manage items ({totalItems})</h2>
-              <div className="managed-list item-managed-list">
-                {catalog.topics.flatMap((topic) => topic.items.map((item) => ({ topic, item }))).map(({ topic, item }) => <div className="managed-row item-row" key={`${topic.id}-${item.id}`}><div className="managed-main"><strong>{itemDisplayName(item)}{item.active === false ? " · Hidden" : ""}</strong><small>{topic.title} · {topic.columns.map((column) => `${column.label}: ${item.prices[column.key] ?? "—"}`).join(" · ")}</small></div><button className="small-action" onClick={() => editItem(topic, item)}>Edit</button><button className="small-action delete" onClick={() => deleteItem(topic, item)}>Delete</button></div>)}
-              </div>
-            </section>
+            <section className="admin-card"><h2>Items ({catalog.items.length})</h2><div className="managed-list item-managed-list">{sortedItems.map((item) => <div className="managed-row item-row" key={item.id}><div className="managed-main"><strong>{itemDisplayName(item)}{item.active ? "" : " · Hidden"}</strong><small>{item.group === "household" ? "Household" : "Clothing"} · Services: {item.applicableServiceIds.map((id) => catalog.services.find((service) => service.id === id)?.name).filter(Boolean).join(", ") || "None"}</small></div><button className="small-action" onClick={() => editItem(item)}>Edit</button><button className="small-action delete" onClick={() => deleteItem(item)}>Delete</button></div>)}</div></section>
           </div>
         )}
         <footer className="admin-footer">DAY TO DAY · Static website · No backend / no database</footer>
