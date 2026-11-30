@@ -68,7 +68,7 @@ a{color:inherit;text-decoration:none}
 .service-icon .service-asset-icon{width:100%;height:100%}
 .service-price-icon .service-asset-icon{width:100%;height:100%}
 .managed-icon .service-asset-icon{width:100%;height:100%}
-.service-filter-icon .service-asset-icon{width:50px;height:50px;max-width:none}
+.service-filter-icon .service-asset-icon{width:64px;height:64px;max-width:none}
 .service-icon{color:#073b70;background:linear-gradient(145deg,#f8fcff,#e5f6ff);border-color:#83d9f8;box-shadow:0 3px 10px #073b7012,inset 0 1px #fff}
 .service-icon:hover{box-shadow:0 5px 12px #073b7020,inset 0 1px #fff}
 .service-icon span{left:0;right:0;width:100%;max-width:100%;transform:none;white-space:normal;overflow-wrap:anywhere;color:#073b70;font-size:clamp(7px,.62vw,9px);line-height:1.15;text-shadow:none}
@@ -104,7 +104,8 @@ a{color:inherit;text-decoration:none}
 .service-filter.active{background:#073b70;border-color:#20bdf2;color:#fff;box-shadow:0 4px 12px #073b7020}
 .service-filter-icon{width:50px;height:50px;flex:0 0 50px;display:grid;place-items:center;color:#087dbb}
 .service-filter.active .service-filter-icon{color:#fff}
-.service-filter-icon svg{width:25px;height:25px}
+.service-filter-icon svg{width:38px;height:38px}
+.service-filter-icon:not(:has(svg, img)){font-size:32px}
 .price-list-title{margin:25px 0 12px}
 .price-list-title .eyebrow{font-size:10px}
 .price-list-title h2{margin:3px 0;color:#073b70;font:800 25px Manrope,sans-serif}
@@ -115,7 +116,7 @@ a{color:inherit;text-decoration:none}
 .checkbox-label input{width:16px;height:16px;accent-color:#087dbb}
 .service-assignment .checkbox-label{margin:0}
 @media(max-width:900px){.service-filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:767px){.service-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.service-filter{min-height:70px;flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding:9px 11px}.service-filter-icon{width:30px;height:30px;flex:0 0 30px}.service-filter-icon .service-asset-icon{width:30px;height:30px}.price-list-title{margin-top:19px}.price-list-title h2{font-size:22px}}
+@media(max-width:767px){.service-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.service-filter{min-height:70px;flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding:9px 11px}.service-filter-icon{width:30px;height:30px;flex:0 0 30px}.service-filter-icon svg{width:25px;height:25px}.service-filter-icon .service-asset-icon{width:42px;height:42px}.price-list-title{margin-top:19px}.price-list-title h2{font-size:22px}}
 
 /* Individual service price sections */
 .service-price-card{width:100%;min-width:0;margin:18px 0;padding:20px;background:#fff;border:1px solid #dceaf2;border-radius:18px;box-shadow:0 6px 18px #12365c0a}
