@@ -115,7 +115,7 @@ function App() {
     );
   }
 
-  return <CustomerPage catalog={draft} onAdmin={() => { window.location.hash = "/admin"; }} />;
+  return <CustomerPage catalog={draft} />;
 }
 
 function BrandHeader({ catalog, compact = false }: { catalog: Catalog; compact?: boolean }) {
@@ -153,7 +153,7 @@ function BrandHeader({ catalog, compact = false }: { catalog: Catalog; compact?:
   );
 }
 
-function CustomerPage({ catalog, onAdmin }: { catalog: Catalog; onAdmin: () => void }) {
+function CustomerPage({ catalog }: { catalog: Catalog }) {
   const [query, setQuery] = useState("");
   const [activeServiceId, setActiveServiceId] = useState("all");
   const services = catalog.services.filter((service) => service.active).sort((a, b) => a.displayOrder - b.displayOrder);
@@ -223,7 +223,7 @@ function CustomerPage({ catalog, onAdmin }: { catalog: Catalog; onAdmin: () => v
         <footer className="customer-footer">
           <div className="footer-top"><div><strong>{catalog.business.doorDelivery}</strong><p>Call or WhatsApp us for bookings and enquiries.</p></div><div className="footer-contact-actions"><a href={`tel:${catalog.business.phone}`} className="footer-call" aria-label={`Call ${catalog.business.phone}`}>☎ {catalog.business.phone}</a><a href={whatsappUrl(catalog.business.phone)} target="_blank" rel="noreferrer" className="footer-whatsapp" aria-label={`Message us on WhatsApp at ${catalog.business.phone}`}><FaWhatsapp aria-hidden="true" /> WhatsApp</a></div></div>
           <div className="address-block"><span>📍</span><div><p>{catalog.business.address}</p><p className="tamil-address">{catalog.business.tamilAddress}</p></div></div>
-          <div className="footer-bottom"><span>Thank you for choosing DAY TO DAY</span><button onClick={onAdmin}>Admin</button></div>
+          <div className="footer-bottom"><span>Thank you for choosing DAY TO DAY</span></div>
         </footer>
       </div>
     </main>
