@@ -1,6 +1,6 @@
 # DAY TO DAY – QR Laundry Price List
 
-A static Vite + React + TypeScript app for the DAY TO DAY laundry business.
+A Vite + React + TypeScript app for the DAY TO DAY laundry business. Customer data is shared through a Vercel serverless API that publishes catalogue changes to the GitHub repository.
 
 ## Features
 
@@ -8,30 +8,29 @@ A static Vite + React + TypeScript app for the DAY TO DAY laundry business.
 - Customer URL suitable for a visiting-card QR code: `https://YOUR-DOMAIN/#/prices`
 - Admin URL: `https://YOUR-DOMAIN/#/admin`
 - Default admin login: `admin` / `D2D`
-- Add, edit and delete topics.
+- Add, edit and delete services.
 - Add, edit and delete items.
 - Add, edit and delete item prices.
 - Local draft persistence using browser `localStorage`.
+- Automatic cross-browser catalogue sync through the Vercel API and GitHub.
 - Export/import catalogue JSON.
 - QR code generation in the admin dashboard.
-- No backend, no API and no database.
+- No database; a Vercel serverless function uses GitHub as the shared catalogue store.
 
-## Important no-backend limitation
+## Enable shared catalogue sync on Vercel
 
-This project does **not** synchronise data between devices.
+The admin keeps a local draft and automatically syncs edits to `public/catalog.json` in GitHub after a short pause. Other customer pages read the shared catalogue and refresh every 20 seconds. The GitHub commit also triggers the normal Vercel deployment when the project is connected to this repository.
 
-Admin edits are saved in the current browser's `localStorage`. Customers scanning the QR code on their own phones load the published `public/catalog.json` file from the website. Therefore, after changing prices:
+To enable shared sync, configure these environment variables in the Vercel project and redeploy:
 
-1. Sign in to Admin.
-2. Make edits. They are saved as a draft in that browser.
-3. Go to Overview and choose **Export catalogue**.
-4. Replace the project's `public/catalog.json` with the downloaded file.
-5. Run `npm run build`.
-6. Deploy the new `dist` folder to Netlify or another static host.
+- `GITHUB_TOKEN`: a fine-grained GitHub token scoped to this repository with **Contents: Read and write** permission. Keep it only in Vercel server-side environment settings; never add it to a `VITE_` variable.
+- `GITHUB_REPOSITORY`: optional; defaults to `surya3665/D2D`.
+- `GITHUB_BRANCH`: optional; defaults to `main`.
+- `ADMIN_PASSWORD`: optional; defaults to `D2D` and must match the current admin password.
 
-After redeployment, customers will see the updated catalogue from their phones. The QR code URL remains the same as long as the website domain and path do not change.
+Without `GITHUB_TOKEN`, the site continues to show the bundled catalogue and the admin sync status explains that shared sync is not configured. The QR URL stays unchanged.
 
-To move your draft to another computer, use **Export catalogue** on the first computer and **Import catalog.json** on the other one.
+Export/import remains available for backups or manual recovery.
 
 ## Local setup
 
@@ -53,19 +52,17 @@ npm run preview
 
 The production files are created in `dist/`.
 
-## Netlify deployment
+## Vercel deployment
 
-1. Push this project to a GitHub repository.
-2. In Netlify, import the repository.
-3. Build command: `npm run build`
-4. Publish directory: `dist`
-5. Deploy.
-6. Open `https://YOUR-SITE.netlify.app/#/admin` and log in.
-7. Generate the customer QR code from the Admin Overview. Use `https://YOUR-SITE.netlify.app/#/prices` as the QR destination.
+1. Import the GitHub repository into Vercel.
+2. Build command: `npm run build`; output directory: `dist`.
+3. Add the environment variables above and redeploy.
+4. Open `https://YOUR-SITE.vercel.app/#/admin` and log in.
+5. Generate the customer QR code from Admin Overview. Use `https://YOUR-SITE.vercel.app/#/prices` as the QR destination.
 
 ## Security warning
 
-The requested default username/password are hard-coded in the frontend. Anyone who inspects the downloaded JavaScript can discover them. This is only a convenience gate to keep casual visitors out of the admin screen; it is **not secure authentication**. Do not use this approach for sensitive data or a business system requiring protected admin access. Real authentication requires a backend or hosted authentication service.
+The requested default username/password are hard-coded in the frontend. Anyone who inspects the downloaded JavaScript can discover them. This is only a convenience gate to keep casual visitors out of the admin screen; it is **not secure authentication**. The GitHub token remains server-side in Vercel, but protect the admin password and do not use this setup for sensitive information.
 
 ## Source price data
 

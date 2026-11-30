@@ -19,6 +19,7 @@ import {
 
 type View = "prices" | "admin";
 type AdminTab = "overview" | "services" | "items";
+const API_PASSWORD_SESSION_KEY = "day-to-day-admin-api-password";
 
 const serviceIconComponents = {
   sparkles: TbIroningSteam,
@@ -57,6 +58,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [loggedIn, setLoggedIn] = useState(() => sessionStorage.getItem(SESSION_KEY) === "1");
+  const [needsInitialSync, setNeedsInitialSync] = useState(false);
 
   useEffect(() => {
     const onHash = () => setView(window.location.hash.includes("/admin") ? "admin" : "prices");
@@ -68,7 +70,9 @@ function App() {
     loadPublishedCatalog()
       .then((data) => {
         setPublished(data);
-        setDraft(loadAdminDraft(data));
+        const localDraft = loadAdminDraft(data);
+        setDraft(localDraft);
+        setNeedsInitialSync(JSON.stringify(localDraft) !== JSON.stringify(data));
       })
       .catch((error: unknown) => setLoadError(error instanceof Error ? error.message : "Unable to load price list"))
       .finally(() => setLoading(false));
@@ -78,11 +82,23 @@ function App() {
     if (draft) saveAdminDraft(draft);
   }, [draft]);
 
+  useEffect(() => {
+    if (!published) return;
+    const timer = window.setInterval(() => {
+      loadPublishedCatalog().then((remote) => {
+        setPublished(remote);
+        if (!needsInitialSync) setDraft(remote);
+      }).catch(() => undefined);
+    }, 20000);
+    return () => window.clearInterval(timer);
+  }, [!!published, needsInitialSync]);
+
   const publicUrl = `${window.location.origin}${window.location.pathname}#/prices`;
 
   const login = (username: string, password: string) => {
     if (username === "admin" && password === "D2D") {
       sessionStorage.setItem(SESSION_KEY, "1");
+      sessionStorage.setItem(API_PASSWORD_SESSION_KEY, password);
       setLoggedIn(true);
       return true;
     }
@@ -91,8 +107,29 @@ function App() {
 
   const logout = () => {
     sessionStorage.removeItem(SESSION_KEY);
+    sessionStorage.removeItem(API_PASSWORD_SESSION_KEY);
     setLoggedIn(false);
     window.location.hash = "/prices";
+  };
+
+  const updateDraft = (value: Catalog) => {
+    setDraft({ ...value, updatedAt: new Date().toISOString() });
+    setNeedsInitialSync(true);
+  };
+  const publishCatalog = async (catalog: Catalog, password: string) => {
+    const response = await fetch(`${import.meta.env.BASE_URL}api/catalog`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", "x-admin-password": password },
+      body: JSON.stringify(catalog),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Could not sync catalogue to other browsers.");
+    const updatedAt = typeof result.updatedAt === "string" ? result.updatedAt : new Date().toISOString();
+    const syncedCatalog = { ...catalog, updatedAt };
+    setPublished(syncedCatalog);
+    setDraft(syncedCatalog);
+    setNeedsInitialSync(false);
+    return updatedAt;
   };
 
   if (loading) return <div className="loading-screen"><div className="spinner" /><p>Loading DAY TO DAY price list…</p></div>;
@@ -103,19 +140,23 @@ function App() {
     return (
       <Admin
         catalog={draft}
-        setCatalog={setDraft}
+        setCatalog={updateDraft}
         publicUrl={publicUrl}
         onLogout={logout}
+        onPublish={publishCatalog}
+        adminPassword={sessionStorage.getItem(API_PASSWORD_SESSION_KEY) ?? "D2D"}
+        needsInitialSync={needsInitialSync}
         onReset={() => {
           const fresh = structuredClone(published);
           setDraft(fresh);
+          setNeedsInitialSync(false);
           localStorage.removeItem(STORAGE_KEY);
         }}
       />
     );
   }
 
-  return <CustomerPage catalog={draft} />;
+  return <CustomerPage catalog={published} />;
 }
 
 function BrandHeader({ catalog, compact = false }: { catalog: Catalog; compact?: boolean }) {
@@ -256,12 +297,15 @@ function Login({ onLogin, onBack }: { onLogin: (u: string, p: string) => boolean
   );
 }
 
-function Admin({ catalog, setCatalog, publicUrl, onLogout, onReset }: {
+function Admin({ catalog, setCatalog, publicUrl, onLogout, onReset, onPublish, adminPassword, needsInitialSync }: {
   catalog: Catalog;
   setCatalog: (value: Catalog) => void;
   publicUrl: string;
   onLogout: () => void;
   onReset: () => void;
+  onPublish: (catalog: Catalog, password: string) => Promise<string>;
+  adminPassword: string;
+  needsInitialSync: boolean;
 }) {
   const [tab, setTab] = useState<AdminTab>("overview");
   const [serviceName, setServiceName] = useState("");
@@ -278,6 +322,31 @@ function Admin({ catalog, setCatalog, publicUrl, onLogout, onReset }: {
   const [notice, setNotice] = useState("");
   const [showQR, setShowQR] = useState(false);
   const [importError, setImportError] = useState("");
+  const [syncStatus, setSyncStatus] = useState("");
+
+  const syncNow = async () => {
+    setSyncStatus("Syncing changes to other browsers…");
+    try {
+      await onPublish(catalog, adminPassword);
+      setSyncStatus("Changes synced to the shared price list.");
+    } catch (error) {
+      setSyncStatus(error instanceof Error ? error.message : "Could not sync changes.");
+    }
+  };
+
+  useEffect(() => {
+    if (!needsInitialSync) return;
+    const timer = window.setTimeout(async () => {
+      setSyncStatus("Syncing changes to other browsers…");
+      try {
+        await onPublish(catalog, adminPassword);
+        setSyncStatus("Changes synced to the shared price list.");
+      } catch (error) {
+        setSyncStatus(error instanceof Error ? error.message : "Could not sync changes.");
+      }
+    }, 1800);
+    return () => window.clearTimeout(timer);
+  }, [catalog, needsInitialSync]);
 
   const totalPrices = catalog.prices.length;
   const recentlyUpdated = [
@@ -400,7 +469,7 @@ function Admin({ catalog, setCatalog, publicUrl, onLogout, onReset }: {
           <div className="admin-actions"><a href="#/prices" className="outline-button">View customer page</a><button className="dark-button" onClick={onLogout}>Logout</button></div>
         </header>
 
-        <div className="admin-heading"><div><span className="eyebrow">ADMIN PANEL</span><h1>Manage your price list</h1><p>Changes save automatically in this browser as a private draft.</p></div><button className="primary-button" onClick={() => downloadCatalog(catalog)}>↓ Export catalogue</button></div>
+        <div className="admin-heading"><div><span className="eyebrow">ADMIN PANEL</span><h1>Manage your price list</h1><p>Changes save here and sync to customer browsers automatically when online.</p>{syncStatus && <p role="status" className="sync-status">{syncStatus}</p>}</div><button className="primary-button" onClick={() => downloadCatalog(catalog)}>↓ Export catalogue</button></div>
         {notice && <div className="notice-bar">{notice}<button onClick={() => setNotice("")}>×</button></div>}
 
         <nav className="admin-tabs">
@@ -422,12 +491,11 @@ function Admin({ catalog, setCatalog, publicUrl, onLogout, onReset }: {
             </div>
             <div className="admin-card">
               <h2>Publish changes for customers</h2>
-              <p>Drafts are stored only in this browser. Export your catalogue and redeploy the website to publish changes for customers on other devices.</p>
-              <ol className="publish-steps"><li>Click <b>Export catalogue</b>.</li><li>Replace <code>public/catalog.json</code> with the downloaded <code>catalog.json</code>.</li><li>Run <code>npm run build</code> and redeploy the <code>dist</code> folder.</li></ol>
-              <div className="button-row"><button className="secondary-button" onClick={() => downloadCatalog(catalog)}>↓ Download updated catalog.json</button><label className="upload-button">↑ Import catalog.json<input type="file" accept="application/json,.json" onChange={(e) => void importCatalog(e.target.files?.[0])} /></label><button className="text-button danger-text" onClick={() => { if (window.confirm("Discard local draft and reload the currently published catalogue?")) onReset(); }}>Reset local draft</button></div>
+              <p>Admin changes sync through the shared catalogue. Other open customer pages refresh automatically within 20 seconds.</p>
+              <div className="button-row"><button className="secondary-button" onClick={() => void syncNow()}>↻ Sync now</button><button className="secondary-button" onClick={() => downloadCatalog(catalog)}>↓ Download catalog backup</button><label className="upload-button">↑ Import catalog.json<input type="file" accept="application/json,.json" onChange={(e) => void importCatalog(e.target.files?.[0])} /></label><button className="text-button danger-text" onClick={() => { if (window.confirm("Discard local draft and reload the currently published catalogue?")) onReset(); }}>Reset local draft</button></div>
               {importError && <div className="form-error">{importError}</div>}
             </div>
-            <div className="admin-card warning-card"><strong>Important: no-backend limitation</strong><p>Local drafts do not synchronize to other devices until the exported catalogue is redeployed. The default login is a front-end gate, not secure authentication.</p></div>
+            <div className="admin-card warning-card"><strong>Admin access</strong><p>The default login is a front-end gate, not secure authentication. Protect the Vercel server token and do not share the admin password.</p></div>
           </div>
         )}
 

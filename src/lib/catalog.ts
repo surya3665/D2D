@@ -92,7 +92,7 @@ function migrateLegacyCatalog(source: LegacyCatalog): Catalog {
     });
   });
 
-  return { business: structuredClone(source.business), services, items: [...itemMap.values()], prices: [...priceMap.values()] };
+  return { business: structuredClone(source.business), services, items: [...itemMap.values()], prices: [...priceMap.values()], updatedAt: source.updatedAt };
 }
 
 function normalizeService(value: unknown, index: number): LaundryService {
@@ -155,7 +155,7 @@ export function normalizeCatalog(input: unknown): Catalog {
       const item = items.find((entry) => entry.id === price.itemId);
       if (item && !item.applicableServiceIds.includes(price.serviceId)) item.applicableServiceIds.push(price.serviceId);
     });
-    return { business: structuredClone(source.business) as Catalog["business"], services, items, prices: [...pricesByPair.values()] };
+    return { business: structuredClone(source.business) as Catalog["business"], services, items, prices: [...pricesByPair.values()], updatedAt: typeof source.updatedAt === "string" ? source.updatedAt : undefined };
   }
 
   if (!Array.isArray(source.topics)) throw new Error("Invalid catalogue format.");
@@ -163,6 +163,12 @@ export function normalizeCatalog(input: unknown): Catalog {
 }
 
 export async function loadPublishedCatalog(): Promise<Catalog> {
+  try {
+    const sharedResponse = await fetch(`${import.meta.env.BASE_URL}api/catalog`, { cache: "no-store" });
+    if (sharedResponse.ok) return normalizeCatalog(await sharedResponse.json());
+  } catch {
+    // Static hosting and local Vite development continue using the bundled catalogue.
+  }
   const response = await fetch(`${import.meta.env.BASE_URL}catalog.json`, { cache: "no-store" });
   if (!response.ok) throw new Error("Could not load public/catalog.json");
   return normalizeCatalog(await response.json());
@@ -171,7 +177,10 @@ export async function loadPublishedCatalog(): Promise<Catalog> {
 export function loadAdminDraft(published: Catalog): Catalog {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? normalizeCatalog(JSON.parse(raw)) : structuredClone(published);
+    if (!raw) return structuredClone(published);
+    const local = normalizeCatalog(JSON.parse(raw));
+    const latestTimestamp = (catalog: Catalog) => [catalog.updatedAt, ...catalog.services.map((entry) => entry.updatedAt), ...catalog.items.map((entry) => entry.updatedAt), ...catalog.prices.map((entry) => entry.updatedAt)].filter((value): value is string => !!value).sort().at(-1) ?? "";
+    return latestTimestamp(local) > latestTimestamp(published) ? local : structuredClone(published);
   } catch {
     return structuredClone(published);
   }

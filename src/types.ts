@@ -42,6 +42,7 @@ export type Catalog = {
   services: LaundryService[];
   items: LaundryItem[];
   prices: LaundryPrice[];
+  updatedAt?: string;
 };
 
 // Read-only legacy shapes used to migrate the existing topic/column catalogue.
@@ -79,4 +80,5 @@ export type LegacyCatalog = {
   business: CatalogBusiness;
   topics: LegacyPriceTopic[];
   services?: LegacyLaundryService[];
+  updatedAt?: string;
 };
