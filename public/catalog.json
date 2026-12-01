@@ -367,9 +367,10 @@
       "active": true,
       "sortOrder": 23,
       "applicableServiceIds": [
-        "steam-ironing"
+        "steam-ironing",
+        "wash-ironing"
       ],
-      "updatedAt": "2026-12-01T11:36:06.424Z"
+      "updatedAt": "2026-12-01T11:36:20.896Z"
     }
   ],
   "prices": [
@@ -702,5 +703,5 @@
       "updatedAt": "2026-12-01T11:29:38.870Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:36:08.599Z"
+  "updatedAt": "2026-12-01T11:36:23.551Z"
 }
