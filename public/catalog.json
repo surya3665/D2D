@@ -22,7 +22,7 @@
       "icon": "package",
       "active": true,
       "displayOrder": 1,
-      "updatedAt": "2026-12-01T11:50:48.893Z"
+      "updatedAt": "2026-12-01T11:51:14.454Z"
     },
     {
       "id": "dry-cleaning",
@@ -213,7 +213,7 @@
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:45:55.225Z"
+      "updatedAt": "2026-12-01T11:50:59.782Z"
     },
     {
       "id": "coat-pant",
@@ -254,7 +254,7 @@
         "wash-and-starch",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:45:55.225Z"
+      "updatedAt": "2026-12-01T11:51:05.635Z"
     },
     {
       "id": "blouse",
@@ -268,7 +268,7 @@
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:45:55.225Z"
+      "updatedAt": "2026-12-01T11:51:10.019Z"
     },
     {
       "id": "full-frock",
@@ -282,7 +282,7 @@
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:45:55.225Z"
+      "updatedAt": "2026-12-01T11:51:14.454Z"
     },
     {
       "id": "lehenga",
@@ -494,13 +494,6 @@
       "priceType": "starting"
     },
     {
-      "id": "wash-ironing:doctor-coat",
-      "serviceId": "wash-ironing",
-      "itemId": "doctor-coat",
-      "amount": "100+",
-      "priceType": "starting"
-    },
-    {
       "id": "dry-cleaning:doctor-coat",
       "serviceId": "dry-cleaning",
       "itemId": "doctor-coat",
@@ -519,13 +512,6 @@
       "serviceId": "dry-cleaning",
       "itemId": "tie",
       "amount": "30+",
-      "priceType": "starting"
-    },
-    {
-      "id": "wash-ironing:saree",
-      "serviceId": "wash-ironing",
-      "itemId": "saree",
-      "amount": "100+",
       "priceType": "starting"
     },
     {
@@ -550,24 +536,10 @@
       "priceType": "starting"
     },
     {
-      "id": "wash-ironing:blouse",
-      "serviceId": "wash-ironing",
-      "itemId": "blouse",
-      "amount": "30+",
-      "priceType": "starting"
-    },
-    {
       "id": "dry-cleaning:blouse",
       "serviceId": "dry-cleaning",
       "itemId": "blouse",
       "amount": "50+",
-      "priceType": "starting"
-    },
-    {
-      "id": "wash-ironing:full-frock",
-      "serviceId": "wash-ironing",
-      "itemId": "full-frock",
-      "amount": "150+",
       "priceType": "starting"
     },
     {
@@ -889,7 +861,39 @@
       "amount": "40",
       "priceType": "fixed",
       "updatedAt": "2026-12-01T11:50:48.893Z"
+    },
+    {
+      "id": "wash-ironing:doctor-coat",
+      "serviceId": "wash-ironing",
+      "itemId": "doctor-coat",
+      "amount": "100",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:50:59.782Z"
+    },
+    {
+      "id": "wash-ironing:saree",
+      "serviceId": "wash-ironing",
+      "itemId": "saree",
+      "amount": "100",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:51:05.635Z"
+    },
+    {
+      "id": "wash-ironing:blouse",
+      "serviceId": "wash-ironing",
+      "itemId": "blouse",
+      "amount": "30",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:51:10.019Z"
+    },
+    {
+      "id": "wash-ironing:full-frock",
+      "serviceId": "wash-ironing",
+      "itemId": "full-frock",
+      "amount": "150",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:51:14.454Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:50:51.503Z"
+  "updatedAt": "2026-12-01T11:51:17.062Z"
 }
