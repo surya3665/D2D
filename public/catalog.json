@@ -14,7 +14,7 @@
       "icon": "sparkles",
       "active": true,
       "displayOrder": 0,
-      "updatedAt": "2026-11-30T10:38:32.230Z"
+      "updatedAt": "2026-12-01T11:29:32.083Z"
     },
     {
       "id": "wash-ironing",
@@ -68,7 +68,7 @@
         "wash-and-starch",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:29:32.083Z"
     },
     {
       "id": "shirt-starch-7p3pj",
@@ -626,14 +626,6 @@
       "updatedAt": "2026-11-30T10:37:08.246Z"
     },
     {
-      "id": "steam-ironing:shirt",
-      "serviceId": "steam-ironing",
-      "itemId": "shirt",
-      "amount": "12+",
-      "priceType": "starting",
-      "updatedAt": "2026-11-30T10:37:47.061Z"
-    },
-    {
       "id": "steam-ironing:pant",
       "serviceId": "steam-ironing",
       "itemId": "pant",
@@ -680,7 +672,15 @@
       "amount": "10+",
       "priceType": "starting",
       "updatedAt": "2026-11-30T10:38:32.230Z"
+    },
+    {
+      "id": "steam-ironing:shirt",
+      "serviceId": "steam-ironing",
+      "itemId": "shirt",
+      "amount": "12",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:29:32.083Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:29:02.641Z"
+  "updatedAt": "2026-12-01T11:29:34.463Z"
 }
