@@ -14,7 +14,7 @@
       "icon": "sparkles",
       "active": true,
       "displayOrder": 0,
-      "updatedAt": "2026-12-01T11:29:38.870Z"
+      "updatedAt": "2026-12-01T11:36:45.327Z"
     },
     {
       "id": "wash-ironing",
@@ -123,7 +123,7 @@
         "steam-ironing",
         "wash-ironing"
       ],
-      "updatedAt": "2026-12-01T11:36:28.953Z"
+      "updatedAt": "2026-12-01T11:36:45.327Z"
     },
     {
       "id": "bottom",
@@ -701,7 +701,15 @@
       "amount": "15",
       "priceType": "fixed",
       "updatedAt": "2026-12-01T11:29:38.870Z"
+    },
+    {
+      "id": "steam-ironing:long-top-g9kkf",
+      "serviceId": "steam-ironing",
+      "itemId": "long-top-g9kkf",
+      "amount": "15",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:36:45.327Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:36:32.756Z"
+  "updatedAt": "2026-12-01T11:36:48.277Z"
 }
