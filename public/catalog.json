@@ -14,7 +14,7 @@
       "icon": "sparkles",
       "active": true,
       "displayOrder": 0,
-      "updatedAt": "2026-12-01T11:42:27.422Z"
+      "updatedAt": "2026-12-01T11:42:34.974Z"
     },
     {
       "id": "wash-ironing",
@@ -286,7 +286,7 @@
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:36:28.953Z"
+      "updatedAt": "2026-12-01T11:42:34.974Z"
     },
     {
       "id": "curtains",
@@ -757,7 +757,15 @@
       "amount": "50+",
       "priceType": "starting",
       "updatedAt": "2026-12-01T11:42:27.422Z"
+    },
+    {
+      "id": "steam-ironing:pavadai-set",
+      "serviceId": "steam-ironing",
+      "itemId": "pavadai-set",
+      "amount": "40",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:42:34.974Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:42:30.236Z"
+  "updatedAt": "2026-12-01T11:42:37.630Z"
 }
