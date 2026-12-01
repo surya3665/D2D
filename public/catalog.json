@@ -50,11 +50,11 @@
     },
     {
       "id": "legacy-clothing-starch",
-      "name": "Starch",
+      "name": "Starch (ஸ்டார்ச்)",
       "icon": "spray",
       "active": true,
       "displayOrder": 6,
-      "updatedAt": "2026-12-01T11:55:51.143Z"
+      "updatedAt": "2026-12-01T12:04:26.718Z"
     }
   ],
   "items": [
@@ -905,5 +905,5 @@
       "updatedAt": "2026-12-01T11:55:51.143Z"
     }
   ],
-  "updatedAt": "2026-12-01T12:04:07.163Z"
+  "updatedAt": "2026-12-01T12:04:29.289Z"
 }
