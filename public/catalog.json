@@ -68,7 +68,7 @@
         "wash-and-starch",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:29:32.083Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "shirt-starch-7p3pj",
@@ -80,7 +80,7 @@
       "applicableServiceIds": [
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:29:38.870Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "pant",
@@ -94,7 +94,7 @@
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "top",
@@ -110,26 +110,25 @@
         "wash-and-starch",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
+    },
+    {
+      "id": "long-top-g9kkf",
+      "name": "Long top",
+      "tamilName": "லாங் டாப்",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 4,
+      "applicableServiceIds": [
+        "steam-ironing",
+        "wash-ironing"
+      ],
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "bottom",
       "name": "Bottom",
       "tamilName": "பாட்டம்",
-      "group": "clothing",
-      "active": true,
-      "sortOrder": 4,
-      "applicableServiceIds": [
-        "wash-ironing",
-        "dry-cleaning",
-        "steam-ironing"
-      ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
-    },
-    {
-      "id": "shawl",
-      "name": "Shawl",
-      "tamilName": "ஷால்",
       "group": "clothing",
       "active": true,
       "sortOrder": 5,
@@ -138,7 +137,21 @@
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
+    },
+    {
+      "id": "shawl",
+      "name": "Shawl",
+      "tamilName": "ஷால்",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 6,
+      "applicableServiceIds": [
+        "wash-ironing",
+        "dry-cleaning",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "coat",
@@ -146,12 +159,12 @@
       "tamilName": "கோட்",
       "group": "clothing",
       "active": true,
-      "sortOrder": 6,
+      "sortOrder": 7,
       "applicableServiceIds": [
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "doctor-coat",
@@ -159,13 +172,13 @@
       "tamilName": "டாக்டர் கோட்",
       "group": "clothing",
       "active": true,
-      "sortOrder": 7,
+      "sortOrder": 8,
       "applicableServiceIds": [
         "wash-ironing",
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "coat-pant",
@@ -173,12 +186,12 @@
       "tamilName": "கோட் பேண்ட்",
       "group": "clothing",
       "active": true,
-      "sortOrder": 8,
+      "sortOrder": 9,
       "applicableServiceIds": [
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "tie",
@@ -186,11 +199,11 @@
       "tamilName": "டை",
       "group": "clothing",
       "active": true,
-      "sortOrder": 9,
+      "sortOrder": 10,
       "applicableServiceIds": [
         "dry-cleaning"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "saree",
@@ -198,7 +211,7 @@
       "tamilName": "சாரி",
       "group": "clothing",
       "active": true,
-      "sortOrder": 10,
+      "sortOrder": 11,
       "applicableServiceIds": [
         "wash-ironing",
         "dry-cleaning",
@@ -206,26 +219,12 @@
         "wash-and-starch",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "blouse",
       "name": "Blouse",
       "tamilName": "பிளவுஸ்",
-      "group": "clothing",
-      "active": true,
-      "sortOrder": 11,
-      "applicableServiceIds": [
-        "wash-ironing",
-        "dry-cleaning",
-        "steam-ironing"
-      ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
-    },
-    {
-      "id": "full-frock",
-      "name": "Full Frock",
-      "tamilName": "புல் பிராக்",
       "group": "clothing",
       "active": true,
       "sortOrder": 12,
@@ -234,7 +233,21 @@
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
+    },
+    {
+      "id": "full-frock",
+      "name": "Full Frock",
+      "tamilName": "புல் பிராக்",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 13,
+      "applicableServiceIds": [
+        "wash-ironing",
+        "dry-cleaning",
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "lehenga",
@@ -242,12 +255,12 @@
       "tamilName": "லெஹங்கா",
       "group": "clothing",
       "active": true,
-      "sortOrder": 13,
+      "sortOrder": 14,
       "applicableServiceIds": [
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "lehenga-stone",
@@ -255,12 +268,12 @@
       "tamilName": "லெஹங்கா (ஸ்டோன்)",
       "group": "clothing",
       "active": true,
-      "sortOrder": 14,
+      "sortOrder": 15,
       "applicableServiceIds": [
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "pavadai-set",
@@ -268,12 +281,12 @@
       "tamilName": "பாவாடை செட்",
       "group": "clothing",
       "active": true,
-      "sortOrder": 15,
+      "sortOrder": 16,
       "applicableServiceIds": [
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "curtains",
@@ -281,11 +294,11 @@
       "tamilName": "கார்ட்டைன்ஸ்",
       "group": "household",
       "active": true,
-      "sortOrder": 16,
+      "sortOrder": 17,
       "applicableServiceIds": [
         "household-laundry"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "carpet",
@@ -293,11 +306,11 @@
       "tamilName": "கார்பெட்",
       "group": "household",
       "active": true,
-      "sortOrder": 17,
+      "sortOrder": 18,
       "applicableServiceIds": [
         "household-laundry"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "quilt-single",
@@ -305,11 +318,11 @@
       "tamilName": "குல்ட் (சிங்கிள்)",
       "group": "household",
       "active": true,
-      "sortOrder": 18,
+      "sortOrder": 19,
       "applicableServiceIds": [
         "household-laundry"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "quilt-double",
@@ -317,11 +330,11 @@
       "tamilName": "குல்ட் (டபுள்)",
       "group": "household",
       "active": true,
-      "sortOrder": 19,
+      "sortOrder": 20,
       "applicableServiceIds": [
         "household-laundry"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "mat",
@@ -329,11 +342,11 @@
       "tamilName": "மேட்",
       "group": "household",
       "active": true,
-      "sortOrder": 20,
+      "sortOrder": 21,
       "applicableServiceIds": [
         "household-laundry"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "jamakkalam",
@@ -341,11 +354,11 @@
       "tamilName": "ஜமகாலம்",
       "group": "household",
       "active": true,
-      "sortOrder": 21,
+      "sortOrder": 22,
       "applicableServiceIds": [
         "household-laundry"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     },
     {
       "id": "back-pack",
@@ -353,24 +366,11 @@
       "tamilName": "பேக் பாக்",
       "group": "household",
       "active": true,
-      "sortOrder": 22,
+      "sortOrder": 23,
       "applicableServiceIds": [
         "household-laundry"
       ],
-      "updatedAt": "2026-12-01T11:29:00.222Z"
-    },
-    {
-      "id": "long-top-g9kkf",
-      "name": "Long top",
-      "tamilName": "லாங் டாப்",
-      "group": "clothing",
-      "active": true,
-      "sortOrder": 23,
-      "applicableServiceIds": [
-        "steam-ironing",
-        "wash-ironing"
-      ],
-      "updatedAt": "2026-12-01T11:36:20.896Z"
+      "updatedAt": "2026-12-01T11:36:28.953Z"
     }
   ],
   "prices": [
@@ -703,5 +703,5 @@
       "updatedAt": "2026-12-01T11:29:38.870Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:36:23.551Z"
+  "updatedAt": "2026-12-01T11:36:32.756Z"
 }
