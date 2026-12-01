@@ -176,10 +176,9 @@
       "active": true,
       "sortOrder": 8,
       "applicableServiceIds": [
-        "dry-cleaning",
-        "steam-ironing"
+        "dry-cleaning"
       ],
-      "updatedAt": "2026-12-01T07:20:51.462Z"
+      "updatedAt": "2026-12-01T11:26:30.382Z"
     },
     {
       "id": "saree",
@@ -671,5 +670,5 @@
       "updatedAt": "2026-11-30T10:38:32.230Z"
     }
   ],
-  "updatedAt": "2026-12-01T07:20:53.825Z"
+  "updatedAt": "2026-12-01T11:26:32.812Z"
 }
