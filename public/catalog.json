@@ -10,11 +10,11 @@
   "services": [
     {
       "id": "steam-ironing",
-      "name": "Steam Ironing",
+      "name": "Steam Ironing (ஸ்டீம் அயனிங் )",
       "icon": "sparkles",
       "active": true,
       "displayOrder": 0,
-      "updatedAt": "2026-12-01T11:46:18.021Z"
+      "updatedAt": "2026-12-01T11:58:05.889Z"
     },
     {
       "id": "wash-ironing",
@@ -904,5 +904,5 @@
       "updatedAt": "2026-12-01T11:55:51.143Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:55:53.443Z"
+  "updatedAt": "2026-12-01T11:58:08.527Z"
 }
