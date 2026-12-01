@@ -30,7 +30,7 @@
       "icon": "shirt",
       "active": true,
       "displayOrder": 2,
-      "updatedAt": "2026-12-01T11:47:08.929Z"
+      "updatedAt": "2026-12-01T11:47:17.196Z"
     },
     {
       "id": "household-laundry",
@@ -128,7 +128,7 @@
         "wash-ironing",
         "legacy-clothing-starch"
       ],
-      "updatedAt": "2026-12-01T11:47:08.929Z"
+      "updatedAt": "2026-12-01T11:47:17.196Z"
     },
     {
       "id": "top",
@@ -844,10 +844,10 @@
       "id": "dry-cleaning:dhothi-long-ej9tu",
       "serviceId": "dry-cleaning",
       "itemId": "dhothi-long-ej9tu",
-      "amount": "5",
+      "amount": "150",
       "priceType": "fixed",
-      "updatedAt": "2026-12-01T11:47:08.929Z"
+      "updatedAt": "2026-12-01T11:47:17.196Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:47:11.314Z"
+  "updatedAt": "2026-12-01T11:47:19.871Z"
 }
