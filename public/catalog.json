@@ -14,7 +14,7 @@
       "icon": "sparkles",
       "active": true,
       "displayOrder": 0,
-      "updatedAt": "2026-12-01T11:36:53.396Z"
+      "updatedAt": "2026-12-01T11:36:58.465Z"
     },
     {
       "id": "wash-ironing",
@@ -151,7 +151,7 @@
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:36:28.953Z"
+      "updatedAt": "2026-12-01T11:36:58.465Z"
     },
     {
       "id": "coat",
@@ -647,14 +647,6 @@
       "updatedAt": "2026-11-30T10:37:58.860Z"
     },
     {
-      "id": "steam-ironing:shawl",
-      "serviceId": "steam-ironing",
-      "itemId": "shawl",
-      "amount": "10+",
-      "priceType": "starting",
-      "updatedAt": "2026-11-30T10:38:06.540Z"
-    },
-    {
       "id": "steam-ironing:saree",
       "serviceId": "steam-ironing",
       "itemId": "saree",
@@ -709,7 +701,15 @@
       "amount": "12",
       "priceType": "fixed",
       "updatedAt": "2026-12-01T11:36:53.396Z"
+    },
+    {
+      "id": "steam-ironing:shawl",
+      "serviceId": "steam-ironing",
+      "itemId": "shawl",
+      "amount": "10",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:36:58.465Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:36:55.772Z"
+  "updatedAt": "2026-12-01T11:37:01.057Z"
 }
