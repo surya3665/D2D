@@ -45,7 +45,7 @@
       "icon": "spray",
       "active": true,
       "displayOrder": 5,
-      "updatedAt": "2026-12-01T11:48:55.004Z"
+      "updatedAt": "2026-12-01T11:55:28.417Z"
     },
     {
       "id": "legacy-clothing-starch",
@@ -254,7 +254,7 @@
         "wash-and-starch",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:54:15.069Z"
+      "updatedAt": "2026-12-01T11:55:28.417Z"
     },
     {
       "id": "blouse",
@@ -484,13 +484,6 @@
       "serviceId": "legacy-clothing-starch",
       "itemId": "saree",
       "amount": "80+",
-      "priceType": "starting"
-    },
-    {
-      "id": "wash-and-starch:saree",
-      "serviceId": "wash-and-starch",
-      "itemId": "saree",
-      "amount": "120+",
       "priceType": "starting"
     },
     {
@@ -900,7 +893,15 @@
       "amount": "50",
       "priceType": "fixed",
       "updatedAt": "2026-12-01T11:54:19.356Z"
+    },
+    {
+      "id": "wash-and-starch:saree",
+      "serviceId": "wash-and-starch",
+      "itemId": "saree",
+      "amount": "120",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:55:28.417Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:55:23.373Z"
+  "updatedAt": "2026-12-01T11:55:31.061Z"
 }
