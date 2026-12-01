@@ -371,6 +371,22 @@
         "household-laundry"
       ],
       "updatedAt": "2026-12-01T11:36:28.953Z"
+    },
+    {
+      "id": "dhothi-small-pqq6m",
+      "name": "Dhothi (Small)",
+      "tamilName": "வேஷ்டி (ஸ்மால்)",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 24,
+      "applicableServiceIds": [
+        "steam-ironing",
+        "dry-cleaning",
+        "wash-ironing",
+        "wash-and-starch",
+        "legacy-clothing-starch"
+      ],
+      "updatedAt": "2026-12-01T11:44:07.568Z"
     }
   ],
   "prices": [
@@ -767,5 +783,5 @@
       "updatedAt": "2026-12-01T11:42:34.974Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:42:37.630Z"
+  "updatedAt": "2026-12-01T11:44:09.758Z"
 }
