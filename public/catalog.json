@@ -45,7 +45,7 @@
       "icon": "spray",
       "active": true,
       "displayOrder": 5,
-      "updatedAt": "2026-12-01T11:47:40.058Z"
+      "updatedAt": "2026-12-01T11:47:42.056Z"
     },
     {
       "id": "legacy-clothing-starch",
@@ -129,7 +129,7 @@
         "wash-ironing",
         "legacy-clothing-starch"
       ],
-      "updatedAt": "2026-12-01T11:47:40.058Z"
+      "updatedAt": "2026-12-01T11:47:42.056Z"
     },
     {
       "id": "top",
@@ -861,10 +861,10 @@
       "id": "wash-and-starch:dhothi-long-ej9tu",
       "serviceId": "wash-and-starch",
       "itemId": "dhothi-long-ej9tu",
-      "amount": "8",
+      "amount": "80",
       "priceType": "fixed",
-      "updatedAt": "2026-12-01T11:47:40.058Z"
+      "updatedAt": "2026-12-01T11:47:42.056Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:47:42.635Z"
+  "updatedAt": "2026-12-01T11:47:44.477Z"
 }
