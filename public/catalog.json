@@ -14,7 +14,7 @@
       "icon": "sparkles",
       "active": true,
       "displayOrder": 0,
-      "updatedAt": "2026-12-01T11:41:44.300Z"
+      "updatedAt": "2026-12-01T11:42:13.599Z"
     },
     {
       "id": "wash-ironing",
@@ -247,7 +247,7 @@
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:36:28.953Z"
+      "updatedAt": "2026-12-01T11:41:57.925Z"
     },
     {
       "id": "lehenga",
@@ -260,7 +260,7 @@
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:36:28.953Z"
+      "updatedAt": "2026-12-01T11:42:04.728Z"
     },
     {
       "id": "lehenga-stone",
@@ -273,7 +273,7 @@
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:36:28.953Z"
+      "updatedAt": "2026-12-01T11:42:13.599Z"
     },
     {
       "id": "pavadai-set",
@@ -733,7 +733,31 @@
       "amount": "40",
       "priceType": "fixed",
       "updatedAt": "2026-12-01T11:41:44.300Z"
+    },
+    {
+      "id": "steam-ironing:full-frock",
+      "serviceId": "steam-ironing",
+      "itemId": "full-frock",
+      "amount": "40",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:41:57.925Z"
+    },
+    {
+      "id": "steam-ironing:lehenga",
+      "serviceId": "steam-ironing",
+      "itemId": "lehenga",
+      "amount": "50",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:42:04.728Z"
+    },
+    {
+      "id": "steam-ironing:lehenga-stone",
+      "serviceId": "steam-ironing",
+      "itemId": "lehenga-stone",
+      "amount": "50",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:42:13.599Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:41:46.467Z"
+  "updatedAt": "2026-12-01T11:42:16.194Z"
 }
