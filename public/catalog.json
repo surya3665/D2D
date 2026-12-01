@@ -387,6 +387,22 @@
         "legacy-clothing-starch"
       ],
       "updatedAt": "2026-12-01T11:44:07.568Z"
+    },
+    {
+      "id": "dhothi-long-ej9tu",
+      "name": "Dhothi (Long)",
+      "tamilName": "வேஷ்டி (லாங்)",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 25,
+      "applicableServiceIds": [
+        "steam-ironing",
+        "dry-cleaning",
+        "wash-and-starch",
+        "wash-ironing",
+        "legacy-clothing-starch"
+      ],
+      "updatedAt": "2026-12-01T11:45:14.451Z"
     }
   ],
   "prices": [
@@ -783,5 +799,5 @@
       "updatedAt": "2026-12-01T11:42:34.974Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:44:09.758Z"
+  "updatedAt": "2026-12-01T11:45:16.856Z"
 }
