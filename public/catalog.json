@@ -358,6 +358,18 @@
         "household-laundry"
       ],
       "updatedAt": "2026-12-01T11:29:00.222Z"
+    },
+    {
+      "id": "long-top-g9kkf",
+      "name": "Long top",
+      "tamilName": "லாங் டாப்",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 23,
+      "applicableServiceIds": [
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-12-01T11:36:06.424Z"
     }
   ],
   "prices": [
@@ -690,5 +702,5 @@
       "updatedAt": "2026-12-01T11:29:38.870Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:29:41.305Z"
+  "updatedAt": "2026-12-01T11:36:08.599Z"
 }
