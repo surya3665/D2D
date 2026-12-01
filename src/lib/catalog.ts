@@ -109,16 +109,25 @@ function normalizeService(value: unknown, index: number): LaundryService {
 
 function normalizeItem(value: unknown, index: number): LaundryItem {
   const item = value as Partial<LaundryItem>;
+  const rawOrder = Number(item.sortOrder);
   return {
     id: String(item.id ?? makeId(String(item.name ?? "item"))),
     name: String(item.name ?? "Unnamed item"),
     tamilName: String(item.tamilName ?? ""),
     group: item.group === "household" ? "household" : "clothing",
     active: item.active !== false,
-    sortOrder: Number(item.sortOrder ?? index),
+    sortOrder: Number.isFinite(rawOrder) ? rawOrder : index,
     applicableServiceIds: Array.isArray(item.applicableServiceIds) ? [...new Set(item.applicableServiceIds.map(String))] : [],
     updatedAt: item.updatedAt,
   };
+}
+
+function normalizeItemOrder(items: LaundryItem[]): LaundryItem[] {
+  const hasUniqueOrders = items.every((item) => Number.isFinite(item.sortOrder)) && new Set(items.map((item) => item.sortOrder)).size === items.length;
+  const ordered = [...items].sort((a, b) => hasUniqueOrders
+    ? a.sortOrder - b.sortOrder
+    : a.group.localeCompare(b.group) || a.sortOrder - b.sortOrder);
+  return ordered.map((item, sortOrder) => ({ ...item, sortOrder }));
 }
 
 function normalizePrice(value: unknown): LaundryPrice | null {
@@ -144,7 +153,7 @@ export function normalizeCatalog(input: unknown): Catalog {
   if (Array.isArray(source.services) && Array.isArray(source.items) && Array.isArray(source.prices)) {
     const services = source.services.map(normalizeService).filter((service) => service.id !== "saree-roll-polishing" && service.name.toLowerCase() !== "saree roll polishing");
     const removedServiceIds = new Set(source.services.map((value) => normalizeService(value, 0)).filter((service) => !services.some((kept) => kept.id === service.id)).map((service) => service.id));
-    const items = source.items.map(normalizeItem);
+    const items = normalizeItemOrder(source.items.map(normalizeItem));
     items.forEach((item) => { item.applicableServiceIds = item.applicableServiceIds.filter((id) => !removedServiceIds.has(id)); });
     const itemIds = new Set(items.map((item) => item.id));
     const serviceIds = new Set(services.map((service) => service.id));
@@ -159,7 +168,8 @@ export function normalizeCatalog(input: unknown): Catalog {
   }
 
   if (!Array.isArray(source.topics)) throw new Error("Invalid catalogue format.");
-  return migrateLegacyCatalog(source as unknown as LegacyCatalog);
+  const migrated = migrateLegacyCatalog(source as unknown as LegacyCatalog);
+  return { ...migrated, items: normalizeItemOrder(migrated.items) };
 }
 
 export async function loadPublishedCatalog(): Promise<Catalog> {

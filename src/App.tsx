@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
+import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors } from "@dnd-kit/core";
+import type { DragEndEvent } from "@dnd-kit/core";
+import { SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import { QRCodeSVG } from "qrcode.react";
-import { Phone } from "lucide-react";
+import { GripVertical, Phone } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { TbIroningSteam, TbWashMachine } from "react-icons/tb";
 import { MdDryCleaning, MdLocalLaundryService } from "react-icons/md";
@@ -49,6 +53,22 @@ function ServiceIcon({ icon, serviceName }: { icon: string; serviceName?: string
   if (icon === "spray") return <img className="service-asset-icon" src={`${import.meta.env.BASE_URL}wash-starch.png`} alt="" />;
   const Icon = serviceIconComponents[icon as keyof typeof serviceIconComponents];
   return Icon ? <Icon aria-hidden="true" /> : <span aria-hidden="true">{icon}</span>;
+}
+
+function SortableItemRow({ item, serviceNames, onEdit, onDelete }: {
+  item: LaundryItem;
+  serviceNames: string;
+  onEdit: () => void;
+  onDelete: () => void;
+}) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: item.id });
+  return (
+    <div ref={setNodeRef} className={`managed-row item-row sortable-item-row${isDragging ? " is-dragging" : ""}`} style={{ transform: CSS.Transform.toString(transform), transition }}>
+      <button type="button" className="drag-handle" {...attributes} {...listeners} aria-label={`Reorder ${item.name}`} title="Drag to reorder"><GripVertical aria-hidden="true" /></button>
+      <div className="managed-main"><strong>{itemDisplayName(item)}{item.active ? "" : " · Hidden"}</strong><small>{item.group === "household" ? "Household" : "Clothing"} · Services: {serviceNames || "None"}</small></div>
+      <button className="small-action" onClick={onEdit}>Edit</button><button className="small-action delete" onClick={onDelete}>Delete</button>
+    </div>
+  );
 }
 
 function App() {
@@ -166,6 +186,7 @@ function BrandHeader({ catalog, compact = false }: { catalog: Catalog; compact?:
     { label: "Dry Cleaning", icon: "shirt" },
     { label: "Household Laundry", icon: "basket" },
     { label: "Wash & Starch", icon: "spray" },
+    { label: "Starch", icon: "spray" },
   ];
 
   return (
@@ -323,6 +344,10 @@ function Admin({ catalog, setCatalog, publicUrl, onLogout, onReset, onPublish, a
   const [showQR, setShowQR] = useState(false);
   const [importError, setImportError] = useState("");
   const [syncStatus, setSyncStatus] = useState("");
+  const itemSensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
 
   const syncNow = async () => {
     setSyncStatus("Syncing changes to other browsers…");
@@ -400,7 +425,7 @@ function Admin({ catalog, setCatalog, publicUrl, onLogout, onReset, onPublish, a
     const current = catalog.items.find((item) => item.id === editingItemId);
     const item: LaundryItem = {
       id: editingItemId ?? makeId(name), name, tamilName: itemTamilName.trim(), group: itemGroup, active: itemActive,
-      sortOrder: current?.sortOrder ?? catalog.items.filter((entry) => entry.group === itemGroup).length,
+      sortOrder: current?.sortOrder ?? (catalog.items.length ? Math.max(...catalog.items.map((entry) => entry.sortOrder)) + 1 : 0),
       applicableServiceIds: [...new Set(itemServiceIds)], updatedAt: new Date().toISOString(),
     };
     setCatalog({
@@ -419,13 +444,25 @@ function Admin({ catalog, setCatalog, publicUrl, onLogout, onReset, onPublish, a
 
   const deleteItem = (item: LaundryItem) => {
     if (!window.confirm(`Delete “${item.name}” and all its prices?`)) return;
-    setCatalog({ ...catalog, items: catalog.items.filter((entry) => entry.id !== item.id), prices: catalog.prices.filter((price) => price.itemId !== item.id) });
+    const remainingItems = sortedItems.filter((entry) => entry.id !== item.id).map((entry, sortOrder) => ({ ...entry, sortOrder }));
+    setCatalog({ ...catalog, items: remainingItems, prices: catalog.prices.filter((price) => price.itemId !== item.id) });
     if (editingItemId === item.id) resetItemForm();
     setNotice("Item and its prices deleted.");
   };
 
   const toggleItemService = (serviceId: string, checked: boolean) => {
     setItemServiceIds((ids) => checked ? [...new Set([...ids, serviceId])] : ids.filter((id) => id !== serviceId));
+  };
+
+  const reorderItems = (event: DragEndEvent) => {
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+    const oldIndex = sortedItems.findIndex((item) => item.id === active.id);
+    const newIndex = sortedItems.findIndex((item) => item.id === over.id);
+    if (oldIndex < 0 || newIndex < 0) return;
+    const updatedAt = new Date().toISOString();
+    const items = arrayMove(sortedItems, oldIndex, newIndex).map((item, sortOrder) => ({ ...item, sortOrder, updatedAt }));
+    setCatalog({ ...catalog, items });
   };
 
   const updatePrice = (serviceId: string, itemId: string, rawValue: string) => {
@@ -459,7 +496,7 @@ function Admin({ catalog, setCatalog, publicUrl, onLogout, onReset, onPublish, a
 
   const configuredPricesByService = (serviceId: string) => catalog.prices.filter((price) => price.serviceId === serviceId).length;
   const sortedServices = [...catalog.services].sort((a, b) => a.displayOrder - b.displayOrder);
-  const sortedItems = [...catalog.items].sort((a, b) => a.group.localeCompare(b.group) || a.sortOrder - b.sortOrder || a.name.localeCompare(b.name));
+  const sortedItems = [...catalog.items].sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name));
 
   return (
     <main className="admin-page">
@@ -532,7 +569,7 @@ function Admin({ catalog, setCatalog, publicUrl, onLogout, onReset, onPublish, a
                 <div className="button-row"><button className="primary-button" type="submit">{editingItemId ? "Save item" : "Add item"}</button>{editingItemId && <button type="button" className="outline-button" onClick={resetItemForm}>Cancel</button>}</div>
               </form>
             </section>
-            <section className="admin-card"><h2>Items ({catalog.items.length})</h2><div className="managed-list item-managed-list">{sortedItems.map((item) => <div className="managed-row item-row" key={item.id}><div className="managed-main"><strong>{itemDisplayName(item)}{item.active ? "" : " · Hidden"}</strong><small>{item.group === "household" ? "Household" : "Clothing"} · Services: {item.applicableServiceIds.map((id) => catalog.services.find((service) => service.id === id)?.name).filter(Boolean).join(", ") || "None"}</small></div><button className="small-action" onClick={() => editItem(item)}>Edit</button><button className="small-action delete" onClick={() => deleteItem(item)}>Delete</button></div>)}</div></section>
+            <section className="admin-card"><h2>Items ({catalog.items.length})</h2><p className="item-sort-hint">Drag the handle to change the order shown to customers.</p><DndContext sensors={itemSensors} collisionDetection={closestCenter} onDragEnd={reorderItems}><SortableContext items={sortedItems.map((item) => item.id)} strategy={verticalListSortingStrategy}><div className="managed-list item-managed-list">{sortedItems.map((item) => <SortableItemRow key={item.id} item={item} serviceNames={item.applicableServiceIds.map((id) => catalog.services.find((service) => service.id === id)?.name).filter(Boolean).join(", ")} onEdit={() => editItem(item)} onDelete={() => deleteItem(item)} />)}</div></SortableContext></DndContext></section>
           </div>
         )}
         <footer className="admin-footer">DAY TO DAY · Static website · No backend / no database</footer>
