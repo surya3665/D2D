@@ -14,7 +14,7 @@
       "icon": "sparkles",
       "active": true,
       "displayOrder": 0,
-      "updatedAt": "2026-12-01T11:40:14.406Z"
+      "updatedAt": "2026-12-01T11:40:21.793Z"
     },
     {
       "id": "wash-ironing",
@@ -178,7 +178,7 @@
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:36:28.953Z"
+      "updatedAt": "2026-12-01T11:40:21.793Z"
     },
     {
       "id": "coat-pant",
@@ -717,7 +717,15 @@
       "amount": "12",
       "priceType": "fixed",
       "updatedAt": "2026-12-01T11:40:14.406Z"
+    },
+    {
+      "id": "steam-ironing:doctor-coat",
+      "serviceId": "steam-ironing",
+      "itemId": "doctor-coat",
+      "amount": "40",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:40:21.793Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:40:17.003Z"
+  "updatedAt": "2026-12-01T11:40:24.127Z"
 }
