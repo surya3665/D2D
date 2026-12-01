@@ -346,6 +346,18 @@
         "household-laundry"
       ],
       "updatedAt": "2026-12-01T07:20:51.462Z"
+    },
+    {
+      "id": "shirt-starch-7p3pj",
+      "name": "Shirt (Starch)",
+      "tamilName": "சர்ட் (ஸ்டார்ச்)",
+      "group": "clothing",
+      "active": true,
+      "sortOrder": 22,
+      "applicableServiceIds": [
+        "steam-ironing"
+      ],
+      "updatedAt": "2026-12-01T11:28:50.226Z"
     }
   ],
   "prices": [
@@ -670,5 +682,5 @@
       "updatedAt": "2026-11-30T10:38:32.230Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:26:32.812Z"
+  "updatedAt": "2026-12-01T11:28:52.584Z"
 }
