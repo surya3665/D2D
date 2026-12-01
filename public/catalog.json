@@ -30,7 +30,7 @@
       "icon": "shirt",
       "active": true,
       "displayOrder": 2,
-      "updatedAt": "2026-12-01T11:54:15.069Z"
+      "updatedAt": "2026-12-01T11:54:19.356Z"
     },
     {
       "id": "household-laundry",
@@ -268,7 +268,7 @@
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:51:10.019Z"
+      "updatedAt": "2026-12-01T11:54:19.356Z"
     },
     {
       "id": "full-frock",
@@ -491,13 +491,6 @@
       "serviceId": "wash-and-starch",
       "itemId": "saree",
       "amount": "120+",
-      "priceType": "starting"
-    },
-    {
-      "id": "dry-cleaning:blouse",
-      "serviceId": "dry-cleaning",
-      "itemId": "blouse",
-      "amount": "50+",
       "priceType": "starting"
     },
     {
@@ -899,7 +892,15 @@
       "amount": "250",
       "priceType": "fixed",
       "updatedAt": "2026-12-01T11:54:15.069Z"
+    },
+    {
+      "id": "dry-cleaning:blouse",
+      "serviceId": "dry-cleaning",
+      "itemId": "blouse",
+      "amount": "50",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:54:19.356Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:54:17.669Z"
+  "updatedAt": "2026-12-01T11:54:21.998Z"
 }
