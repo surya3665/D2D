@@ -22,7 +22,7 @@
       "icon": "package",
       "active": true,
       "displayOrder": 1,
-      "updatedAt": "2026-12-01T11:46:50.300Z"
+      "updatedAt": "2026-12-01T11:49:45.321Z"
     },
     {
       "id": "dry-cleaning",
@@ -158,7 +158,7 @@
         "steam-ironing",
         "wash-ironing"
       ],
-      "updatedAt": "2026-12-01T11:45:55.225Z"
+      "updatedAt": "2026-12-01T11:49:45.321Z"
     },
     {
       "id": "bottom",
@@ -880,7 +880,15 @@
       "amount": "80",
       "priceType": "fixed",
       "updatedAt": "2026-12-01T11:49:16.528Z"
+    },
+    {
+      "id": "wash-ironing:long-top-g9kkf",
+      "serviceId": "wash-ironing",
+      "itemId": "long-top-g9kkf",
+      "amount": "50",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:49:45.321Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:49:18.948Z"
+  "updatedAt": "2026-12-01T11:49:47.899Z"
 }
