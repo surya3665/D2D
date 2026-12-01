@@ -22,7 +22,7 @@
       "icon": "package",
       "active": true,
       "displayOrder": 1,
-      "updatedAt": "2026-12-01T11:51:42.464Z"
+      "updatedAt": "2026-12-01T11:51:51.790Z"
     },
     {
       "id": "dry-cleaning",
@@ -158,7 +158,7 @@
         "steam-ironing",
         "wash-ironing"
       ],
-      "updatedAt": "2026-12-01T11:49:45.321Z"
+      "updatedAt": "2026-12-01T11:51:51.790Z"
     },
     {
       "id": "bottom",
@@ -840,14 +840,6 @@
       "updatedAt": "2026-12-01T11:49:16.528Z"
     },
     {
-      "id": "wash-ironing:long-top-g9kkf",
-      "serviceId": "wash-ironing",
-      "itemId": "long-top-g9kkf",
-      "amount": "50",
-      "priceType": "fixed",
-      "updatedAt": "2026-12-01T11:49:45.321Z"
-    },
-    {
       "id": "wash-ironing:shawl",
       "serviceId": "wash-ironing",
       "itemId": "shawl",
@@ -894,7 +886,15 @@
       "amount": "40",
       "priceType": "fixed",
       "updatedAt": "2026-12-01T11:51:42.464Z"
+    },
+    {
+      "id": "wash-ironing:long-top-g9kkf",
+      "serviceId": "wash-ironing",
+      "itemId": "long-top-g9kkf",
+      "amount": "50+",
+      "priceType": "starting",
+      "updatedAt": "2026-12-01T11:51:51.790Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:51:45.059Z"
+  "updatedAt": "2026-12-01T11:51:54.404Z"
 }
