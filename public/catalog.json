@@ -29,7 +29,8 @@
       "name": "Dry Cleaning",
       "icon": "shirt",
       "active": true,
-      "displayOrder": 2
+      "displayOrder": 2,
+      "updatedAt": "2026-12-01T11:47:04.557Z"
     },
     {
       "id": "household-laundry",
@@ -111,7 +112,7 @@
         "wash-and-starch",
         "legacy-clothing-starch"
       ],
-      "updatedAt": "2026-12-01T11:46:36.410Z"
+      "updatedAt": "2026-12-01T11:47:04.557Z"
     },
     {
       "id": "dhothi-long-ej9tu",
@@ -830,7 +831,15 @@
       "amount": "50",
       "priceType": "fixed",
       "updatedAt": "2026-12-01T11:46:50.300Z"
+    },
+    {
+      "id": "dry-cleaning:dhothi-small-pqq6m",
+      "serviceId": "dry-cleaning",
+      "itemId": "dhothi-small-pqq6m",
+      "amount": "100",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:47:04.557Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:46:52.788Z"
+  "updatedAt": "2026-12-01T11:47:07.347Z"
 }
