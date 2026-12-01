@@ -14,7 +14,7 @@
       "icon": "sparkles",
       "active": true,
       "displayOrder": 0,
-      "updatedAt": "2026-12-01T11:36:45.327Z"
+      "updatedAt": "2026-12-01T11:36:53.396Z"
     },
     {
       "id": "wash-ironing",
@@ -94,7 +94,7 @@
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:36:28.953Z"
+      "updatedAt": "2026-12-01T11:36:51.929Z"
     },
     {
       "id": "top",
@@ -110,7 +110,7 @@
         "wash-and-starch",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:36:28.953Z"
+      "updatedAt": "2026-12-01T11:36:53.396Z"
     },
     {
       "id": "long-top-g9kkf",
@@ -639,22 +639,6 @@
       "updatedAt": "2026-11-30T10:37:08.246Z"
     },
     {
-      "id": "steam-ironing:pant",
-      "serviceId": "steam-ironing",
-      "itemId": "pant",
-      "amount": "12+",
-      "priceType": "starting",
-      "updatedAt": "2026-11-30T10:37:51.983Z"
-    },
-    {
-      "id": "steam-ironing:top",
-      "serviceId": "steam-ironing",
-      "itemId": "top",
-      "amount": "12+",
-      "priceType": "starting",
-      "updatedAt": "2026-11-30T10:37:55.026Z"
-    },
-    {
       "id": "steam-ironing:bottom",
       "serviceId": "steam-ironing",
       "itemId": "bottom",
@@ -709,7 +693,23 @@
       "amount": "15",
       "priceType": "fixed",
       "updatedAt": "2026-12-01T11:36:45.327Z"
+    },
+    {
+      "id": "steam-ironing:pant",
+      "serviceId": "steam-ironing",
+      "itemId": "pant",
+      "amount": "12",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:36:51.929Z"
+    },
+    {
+      "id": "steam-ironing:top",
+      "serviceId": "steam-ironing",
+      "itemId": "top",
+      "amount": "12",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:36:53.396Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:36:48.277Z"
+  "updatedAt": "2026-12-01T11:36:55.772Z"
 }
