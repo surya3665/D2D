@@ -30,7 +30,7 @@
       "icon": "shirt",
       "active": true,
       "displayOrder": 2,
-      "updatedAt": "2026-12-01T11:54:00.864Z"
+      "updatedAt": "2026-12-01T11:54:09.233Z"
     },
     {
       "id": "household-laundry",
@@ -238,7 +238,7 @@
       "applicableServiceIds": [
         "dry-cleaning"
       ],
-      "updatedAt": "2026-12-01T11:45:55.225Z"
+      "updatedAt": "2026-12-01T11:54:09.233Z"
     },
     {
       "id": "saree",
@@ -477,13 +477,6 @@
       "serviceId": "dry-cleaning",
       "itemId": "shawl",
       "amount": "70+",
-      "priceType": "starting"
-    },
-    {
-      "id": "dry-cleaning:tie",
-      "serviceId": "dry-cleaning",
-      "itemId": "tie",
-      "amount": "30+",
       "priceType": "starting"
     },
     {
@@ -897,7 +890,15 @@
       "amount": "100",
       "priceType": "fixed",
       "updatedAt": "2026-12-01T11:54:00.864Z"
+    },
+    {
+      "id": "dry-cleaning:tie",
+      "serviceId": "dry-cleaning",
+      "itemId": "tie",
+      "amount": "30",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:54:09.233Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:54:03.191Z"
+  "updatedAt": "2026-12-01T11:54:11.647Z"
 }
