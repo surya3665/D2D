@@ -26,11 +26,11 @@
     },
     {
       "id": "dry-cleaning",
-      "name": "Dry Cleaning",
+      "name": "Dry Cleaning (டிரை க்ளீனிங்)",
       "icon": "shirt",
       "active": true,
       "displayOrder": 2,
-      "updatedAt": "2026-12-01T11:54:19.356Z"
+      "updatedAt": "2026-12-01T12:00:33.965Z"
     },
     {
       "id": "household-laundry",
@@ -904,5 +904,5 @@
       "updatedAt": "2026-12-01T11:55:51.143Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:59:24.846Z"
+  "updatedAt": "2026-12-01T12:00:36.585Z"
 }
