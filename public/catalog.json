@@ -42,11 +42,11 @@
     },
     {
       "id": "wash-and-starch",
-      "name": "Wash & Starch",
+      "name": "Wash & Starch (வாஷ் & ஸ்டார்ச்)",
       "icon": "spray",
       "active": true,
       "displayOrder": 5,
-      "updatedAt": "2026-12-01T11:55:28.417Z"
+      "updatedAt": "2026-12-01T12:04:04.539Z"
     },
     {
       "id": "legacy-clothing-starch",
@@ -905,5 +905,5 @@
       "updatedAt": "2026-12-01T11:55:51.143Z"
     }
   ],
-  "updatedAt": "2026-12-01T12:03:09.050Z"
+  "updatedAt": "2026-12-01T12:04:07.163Z"
 }
