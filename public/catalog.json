@@ -14,7 +14,7 @@
       "icon": "sparkles",
       "active": true,
       "displayOrder": 0,
-      "updatedAt": "2026-12-01T11:42:34.974Z"
+      "updatedAt": "2026-12-01T11:46:11.214Z"
     },
     {
       "id": "wash-ironing",
@@ -110,7 +110,7 @@
         "wash-and-starch",
         "legacy-clothing-starch"
       ],
-      "updatedAt": "2026-12-01T11:45:55.225Z"
+      "updatedAt": "2026-12-01T11:46:11.214Z"
     },
     {
       "id": "dhothi-long-ej9tu",
@@ -797,7 +797,15 @@
       "amount": "40",
       "priceType": "fixed",
       "updatedAt": "2026-12-01T11:42:34.974Z"
+    },
+    {
+      "id": "steam-ironing:dhothi-small-pqq6m",
+      "serviceId": "steam-ironing",
+      "itemId": "dhothi-small-pqq6m",
+      "amount": "15",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:46:11.214Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:45:58.080Z"
+  "updatedAt": "2026-12-01T11:46:13.876Z"
 }
