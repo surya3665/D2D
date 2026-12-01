@@ -21,7 +21,8 @@
       "name": "Wash & Ironing",
       "icon": "package",
       "active": true,
-      "displayOrder": 1
+      "displayOrder": 1,
+      "updatedAt": "2026-12-01T11:46:36.410Z"
     },
     {
       "id": "dry-cleaning",
@@ -110,7 +111,7 @@
         "wash-and-starch",
         "legacy-clothing-starch"
       ],
-      "updatedAt": "2026-12-01T11:46:11.214Z"
+      "updatedAt": "2026-12-01T11:46:36.410Z"
     },
     {
       "id": "dhothi-long-ej9tu",
@@ -813,7 +814,15 @@
       "amount": "20",
       "priceType": "fixed",
       "updatedAt": "2026-12-01T11:46:18.021Z"
+    },
+    {
+      "id": "wash-ironing:dhothi-small-pqq6m",
+      "serviceId": "wash-ironing",
+      "itemId": "dhothi-small-pqq6m",
+      "amount": "40",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:46:36.410Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:46:20.660Z"
+  "updatedAt": "2026-12-01T11:46:39.210Z"
 }
