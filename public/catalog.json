@@ -30,7 +30,7 @@
       "icon": "shirt",
       "active": true,
       "displayOrder": 2,
-      "updatedAt": "2026-12-01T11:47:17.196Z"
+      "updatedAt": "2026-12-01T11:53:42.757Z"
     },
     {
       "id": "household-laundry",
@@ -199,7 +199,7 @@
         "dry-cleaning",
         "steam-ironing"
       ],
-      "updatedAt": "2026-12-01T11:45:55.225Z"
+      "updatedAt": "2026-12-01T11:53:42.757Z"
     },
     {
       "id": "doctor-coat",
@@ -477,13 +477,6 @@
       "serviceId": "dry-cleaning",
       "itemId": "shawl",
       "amount": "70+",
-      "priceType": "starting"
-    },
-    {
-      "id": "dry-cleaning:coat",
-      "serviceId": "dry-cleaning",
-      "itemId": "coat",
-      "amount": "200+",
       "priceType": "starting"
     },
     {
@@ -894,7 +887,15 @@
       "amount": "50+",
       "priceType": "starting",
       "updatedAt": "2026-12-01T11:51:51.790Z"
+    },
+    {
+      "id": "dry-cleaning:coat",
+      "serviceId": "dry-cleaning",
+      "itemId": "coat",
+      "amount": "200",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:53:42.757Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:51:54.404Z"
+  "updatedAt": "2026-12-01T11:53:45.140Z"
 }
