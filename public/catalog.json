@@ -45,7 +45,7 @@
       "icon": "spray",
       "active": true,
       "displayOrder": 5,
-      "updatedAt": "2026-12-01T11:47:42.056Z"
+      "updatedAt": "2026-12-01T11:48:42.615Z"
     },
     {
       "id": "legacy-clothing-starch",
@@ -113,7 +113,7 @@
         "wash-and-starch",
         "legacy-clothing-starch"
       ],
-      "updatedAt": "2026-12-01T11:47:33.653Z"
+      "updatedAt": "2026-12-01T11:48:42.615Z"
     },
     {
       "id": "dhothi-long-ej9tu",
@@ -850,21 +850,21 @@
       "updatedAt": "2026-12-01T11:47:17.196Z"
     },
     {
-      "id": "wash-and-starch:dhothi-small-pqq6m",
-      "serviceId": "wash-and-starch",
-      "itemId": "dhothi-small-pqq6m",
-      "amount": "60",
-      "priceType": "fixed",
-      "updatedAt": "2026-12-01T11:47:33.653Z"
-    },
-    {
       "id": "wash-and-starch:dhothi-long-ej9tu",
       "serviceId": "wash-and-starch",
       "itemId": "dhothi-long-ej9tu",
       "amount": "80",
       "priceType": "fixed",
       "updatedAt": "2026-12-01T11:47:42.056Z"
+    },
+    {
+      "id": "wash-and-starch:dhothi-small-pqq6m",
+      "serviceId": "wash-and-starch",
+      "itemId": "dhothi-small-pqq6m",
+      "amount": "80",
+      "priceType": "fixed",
+      "updatedAt": "2026-12-01T11:48:42.615Z"
     }
   ],
-  "updatedAt": "2026-12-01T11:47:44.477Z"
+  "updatedAt": "2026-12-01T11:48:44.960Z"
 }
